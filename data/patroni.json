@@ -52,6 +52,30 @@
     "fonte": "https://www2.comune.milano.it/web/lingue/segreteria/calendario-scolastico"
   },
   {
+    "istat": "016024",
+    "comune": "Bergamo",
+    "patroni": [
+      {
+        "nome": "Sant'Alessandro",
+        "data": "08-26"
+      }
+    ],
+    "stato": "verificato",
+    "fonte": "https://www.comune.bergamo.it/sites/default/files/allegatinews/1.%20Pieghevole_2019_definitivo%20WEB.pdf"
+  },
+  {
+    "istat": "017029",
+    "comune": "Brescia",
+    "patroni": [
+      {
+        "nome": "Santi Faustino e Giovita",
+        "data": "02-15"
+      }
+    ],
+    "stato": "verificato",
+    "fonte": "https://comune.brescia.it/sites/default/files/2025-02/25.2.11_n.41_Ordin_SFaustino_25.pdf"
+  },
+  {
     "istat": "051002",
     "comune": "Arezzo",
     "patroni": [
