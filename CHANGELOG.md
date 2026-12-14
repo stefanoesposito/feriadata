@@ -1,5 +1,11 @@
 # festivo
 
+## 0.4.1
+
+### Patch Changes
+
+- 5a736b8: Patroni verificati: Palermo (15 luglio), Messina (3 giugno), Catania (5 febbraio), Rimini (14 ottobre), Prato (8 settembre), Fermo (16 agosto).
+
 ## 0.4.0
 
 ### Minor Changes
