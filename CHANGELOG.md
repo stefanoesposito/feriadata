@@ -1,5 +1,11 @@
 # festivo
 
+## 0.1.3
+
+### Patch Changes
+
+- 7e7bea6: Patroni di Roma (29 giugno), Milano (7 dicembre) e Torino (24 giugno) verificati con fonti ufficiali dei Comuni.
+
 ## 0.1.2
 
 ### Patch Changes
