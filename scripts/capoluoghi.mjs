@@ -15,13 +15,44 @@ import { pathToFileURL } from 'node:url'
 const ISTAT_CSV = 'https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv'
 
 /** Legge il CSV ISTAT (separatore `;`) e restituisce i capoluoghi { istat, comune }. */
+/**
+ * Legge un CSV con separatore `;` rispettando le virgolette: un campo tra
+ * virgolette può contenere `;`, a capo e virgolette raddoppiate (`""`).
+ */
+export function leggiCsv(testo, separatore = ';') {
+  const righe = []
+  let riga = []
+  let campo = ''
+  let tra = false
+  const t = testo.replace(/^\uFEFF/, '')
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i]
+    if (tra) {
+      if (ch === '"' && t[i + 1] === '"') { campo += '"'; i++ }
+      else if (ch === '"') tra = false
+      else campo += ch
+    } else if (ch === '"') tra = true
+    else if (ch === separatore) { riga.push(campo); campo = '' }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && t[i + 1] === '\n') i++
+      riga.push(campo); campo = ''
+      if (riga.some((c) => c.trim() !== '')) righe.push(riga)
+      riga = []
+    } else campo += ch
+  }
+  riga.push(campo)
+  if (riga.some((c) => c.trim() !== '')) righe.push(riga)
+  return righe
+}
+
+/** Legge il CSV ISTAT e restituisce i capoluoghi { istat, comune }, ordinati per nome. */
 export function capoluoghiDaCsv(testo) {
   if (/^\s*<(!doctype|html)/i.test(testo)) {
     throw new Error('Formato del CSV ISTAT non riconosciuto: è arrivata una pagina HTML invece del CSV')
   }
-  const pulisci = (c) => (c ?? '').replace(/^\uFEFF/, '').replace(/^"|"$/g, '').trim()
-  const righe = testo.split(/\r?\n/).filter((r) => r.trim() !== '')
-  const intestazioneOriginale = (righe.shift() ?? '').split(';').map(pulisci)
+  const righe = leggiCsv(testo)
+  // Le intestazioni ISTAT possono andare a capo: normalizziamo gli spazi.
+  const intestazioneOriginale = (righe.shift() ?? []).map((c) => c.replace(/\s+/g, ' ').trim())
   const intestazione = intestazioneOriginale.map((c) => c.toLowerCase())
   const trova = (...parole) => intestazione.findIndex((c) => parole.every((p) => c.includes(p)))
   const colCodice = trova('codice', 'comune', 'alfanumerico')
@@ -34,7 +65,7 @@ export function capoluoghiDaCsv(testo) {
     )
   }
   return righe
-    .map((r) => r.split(';').map(pulisci))
+    .map((c) => c.map((v) => v.trim()))
     .filter((c) => c[colCapoluogo] === '1')
     .map((c) => ({ istat: (c[colCodice] ?? '').padStart(6, '0'), comune: c[colNome] ?? '' }))
     .sort((a, b) => a.comune.localeCompare(b.comune, 'it'))
