@@ -36,15 +36,36 @@ export interface Opzioni {
 
 export type TipoFestivita = 'nazionale' | 'patrono' | 'chiusura'
 
+export type GiornoSettimana = 'domenica' | 'lunedì' | 'martedì' | 'mercoledì' | 'giovedì' | 'venerdì' | 'sabato'
+
+const NOMI_GIORNI: readonly GiornoSettimana[] = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato']
+
 export interface Festivita {
   /** Data in formato `YYYY-MM-DD`. */
   data: string
   nome: string
   tipo: TipoFestivita
+  /** Giorno della settimana in cui cade, in italiano minuscolo (`'lunedì'`). */
+  giornoSettimana: GiornoSettimana
+  /**
+   * `true` se cade in un giorno che altrimenti sarebbe lavorativo
+   * (lunedì-venerdì, più il sabato con l'opzione `sabatoLavorativo`),
+   * cioè se toglie davvero un giorno di lavoro.
+   */
+  infrasettimanale: boolean
   /** Solo per i patroni: affidabilità del dato. */
   stato?: StatoDato
   /** Riferimento normativo o link alla fonte, se disponibile. */
   fonte?: string
+}
+
+/** Festività prima di aggiungere i campi calcolati dalla data. */
+type FestivitaBase = Omit<Festivita, 'giornoSettimana' | 'infrasettimanale'>
+
+function completa(f: FestivitaBase, opzioni: Opzioni): Festivita {
+  const dow = giornoSettimana(aGiorno(f.data))
+  const infrasettimanale = dow !== 0 && (dow !== 6 || opzioni.sabatoLavorativo === true)
+  return { ...f, giornoSettimana: NOMI_GIORNI[dow] as GiornoSettimana, infrasettimanale }
 }
 
 function controllaAnno(anno: number): void {
@@ -53,7 +74,7 @@ function controllaAnno(anno: number): void {
   }
 }
 
-function festivitaPatrono(anno: number, opzioni: Opzioni): Festivita[] {
+function festivitaPatrono(anno: number, opzioni: Opzioni): FestivitaBase[] {
   if (opzioni.comune === undefined) return []
   const istat = normalizzaIstat(opzioni.comune)
 
@@ -75,7 +96,7 @@ function festivitaPatrono(anno: number, opzioni: Opzioni): Festivita[] {
   return voce.patroni.flatMap((p) => {
     const g = risolviData(p.data, anno)
     if (!g) return []
-    const f: Festivita = {
+    const f: FestivitaBase = {
       data: iso(g),
       nome: `${p.nome} (patrono di ${voce.comune})`,
       tipo: 'patrono',
@@ -93,7 +114,7 @@ function festivitaPatrono(anno: number, opzioni: Opzioni): Festivita[] {
  */
 export function festivita(anno: number, opzioni: Opzioni = {}): Festivita[] {
   controllaAnno(anno)
-  const elenco: Festivita[] = []
+  const elenco: FestivitaBase[] = []
 
   for (const regola of FESTIVITA_NAZIONALI) {
     if (!inVigore(regola, anno)) continue
@@ -109,7 +130,7 @@ export function festivita(anno: number, opzioni: Opzioni = {}): Festivita[] {
     if (g.anno === anno) elenco.push({ data: iso(g), nome: 'Chiusura', tipo: 'chiusura' })
   }
 
-  return elenco.sort((a, b) => a.data.localeCompare(b.data))
+  return elenco.sort((a, b) => a.data.localeCompare(b.data)).map((f) => completa(f, opzioni))
 }
 
 /** Insieme delle date festive (`YYYY-MM-DD`) di un anno, per controlli veloci. */
@@ -139,6 +160,22 @@ export function isLavorativo(data: DataInput, opzioni: Opzioni = {}): boolean {
 export function festivitaDel(data: DataInput, opzioni: Opzioni = {}): Festivita[] {
   const g = aGiorno(data)
   return festivita(g.anno, opzioni).filter((f) => f.data === iso(g))
+}
+
+/**
+ * Perché un giorno non è lavorativo: l'elenco dei motivi, in ordine.
+ * Restituisce un array vuoto se il giorno è lavorativo.
+ *
+ * `motivi('2026-10-04')` → `['domenica', "San Francesco d'Assisi, patrono d'Italia"]`
+ */
+export function motivi(data: DataInput, opzioni: Opzioni = {}): string[] {
+  const g = aGiorno(data)
+  const dow = giornoSettimana(g)
+  const elenco: string[] = []
+  if (dow === 0) elenco.push('domenica')
+  if (dow === 6 && !opzioni.sabatoLavorativo) elenco.push('sabato')
+  for (const f of festivitaDel(data, opzioni)) elenco.push(f.nome)
+  return elenco
 }
 
 /**

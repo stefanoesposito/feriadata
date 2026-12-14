@@ -28,6 +28,7 @@ import {
   aggiungiGiorniLavorativi,
   scadenza,
   festivita,
+  motivi,
 } from 'festivo'
 
 isFestivo('2027-10-04')                        // true, San Francesco
@@ -40,9 +41,16 @@ aggiungiGiorniLavorativi('2027-12-23', 2)      // '2027-12-27'
 // Scadenza che slitta se cade in un festivo (e, con l'opzione, di sabato)
 scadenza('2027-01-16', { slittaSabato: true }) // '2027-01-18'
 
-// Elenco completo di un anno, con nome, tipo e fonte
+// Elenco completo di un anno, con nome, tipo, fonte e giorno della settimana
 festivita(2027, { comune: '015146' })
+// [{ data: '2027-01-01', nome: 'Capodanno', giornoSettimana: 'venerdì', infrasettimanale: true, ... }, ...]
+
+// Perché un giorno non è lavorativo
+motivi('2026-10-04')                           // ['domenica', "San Francesco d'Assisi, patrono d'Italia"]
+motivi('2027-01-18')                           // [] (lavorativo)
 ```
+
+`infrasettimanale` è `true` quando la festività cade in un giorno che altrimenti sarebbe lavorativo, cioè quando toglie davvero un giorno di lavoro. Per mostrare le date in altri formati o lingue usa `Intl.DateTimeFormat` nel tuo frontend.
 
 Le date si passano come stringhe `YYYY-MM-DD` oppure come oggetti `Date` (letti nel fuso orario locale). Le funzioni restituiscono stringhe `YYYY-MM-DD`, così non ci sono sorprese con i fusi orari.
 

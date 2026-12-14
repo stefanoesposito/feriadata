@@ -8,9 +8,11 @@ export {
   giorniLavorativi,
   isFestivo,
   isLavorativo,
+  motivi,
   prossimoGiornoLavorativo,
   scadenza,
   type Festivita,
+  type GiornoSettimana,
   type Opzioni,
   type TipoFestivita,
 } from './calendario.js'
