@@ -56,7 +56,8 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test && npm run build",
     "changeset": "changeset",
-    "release": "npm run build && changeset publish"
+    "release": "npm run build && changeset publish",
+    "dati:bozza": "node scripts/bozza-wikidata.mjs"
   },
   "publishConfig": {
     "access": "public"
