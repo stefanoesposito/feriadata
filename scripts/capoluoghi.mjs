@@ -16,18 +16,27 @@ const ISTAT_CSV = 'https://www.istat.it/storage/codici-unita-amministrative/Elen
 
 /** Legge il CSV ISTAT (separatore `;`) e restituisce i capoluoghi { istat, comune }. */
 export function capoluoghiDaCsv(testo) {
+  if (/^\s*<(!doctype|html)/i.test(testo)) {
+    throw new Error('Formato del CSV ISTAT non riconosciuto: è arrivata una pagina HTML invece del CSV')
+  }
+  const pulisci = (c) => (c ?? '').replace(/^\uFEFF/, '').replace(/^"|"$/g, '').trim()
   const righe = testo.split(/\r?\n/).filter((r) => r.trim() !== '')
-  const intestazione = (righe.shift() ?? '').split(';').map((c) => c.trim().toLowerCase())
-  const colCodice = intestazione.findIndex((c) => c.includes('codice comune formato alfanumerico'))
-  const colNome = intestazione.findIndex((c) => c.startsWith('denominazione in italiano'))
-  const colCapoluogo = intestazione.findIndex((c) => c.includes('capoluogo'))
+  const intestazioneOriginale = (righe.shift() ?? '').split(';').map(pulisci)
+  const intestazione = intestazioneOriginale.map((c) => c.toLowerCase())
+  const trova = (...parole) => intestazione.findIndex((c) => parole.every((p) => c.includes(p)))
+  const colCodice = trova('codice', 'comune', 'alfanumerico')
+  const colNome = intestazione.findIndex((c) => c.startsWith('denominazione') && c.includes('italian'))
+  const colCapoluogo = trova('capoluogo')
   if (colCodice < 0 || colNome < 0 || colCapoluogo < 0) {
-    throw new Error('Formato del CSV ISTAT non riconosciuto: colonne mancanti')
+    throw new Error(
+      'Formato del CSV ISTAT non riconosciuto: colonne mancanti. Intestazioni trovate:\n  ' +
+        intestazioneOriginale.join('\n  '),
+    )
   }
   return righe
-    .map((r) => r.split(';'))
-    .filter((c) => c[colCapoluogo]?.trim() === '1')
-    .map((c) => ({ istat: (c[colCodice] ?? '').trim().padStart(6, '0'), comune: (c[colNome] ?? '').trim() }))
+    .map((r) => r.split(';').map(pulisci))
+    .filter((c) => c[colCapoluogo] === '1')
+    .map((c) => ({ istat: (c[colCodice] ?? '').padStart(6, '0'), comune: c[colNome] ?? '' }))
     .sort((a, b) => a.comune.localeCompare(b.comune, 'it'))
 }
 

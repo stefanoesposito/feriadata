@@ -18,6 +18,11 @@ describe('capoluoghiDaCsv', () => {
     ])
   })
 
+  it('tollera BOM e virgolette nelle intestazioni', () => {
+    const conVirgolette = '\uFEFF' + CSV.replace(/^([^\r\n]+)/, (h) => h.split(';').map((c) => `"${c}"`).join(';'))
+    expect(capoluoghiDaCsv(conVirgolette)).toHaveLength(2)
+  })
+
   it('segnala un formato non riconosciuto', () => {
     expect(() => capoluoghiDaCsv('a;b;c\n1;2;3')).toThrow(/non riconosciuto/)
   })
