@@ -113,7 +113,9 @@ describe('patroni', () => {
     const napoli = patroniDi('63049')
     expect(napoli?.comune).toBe('Napoli')
     expect(napoli?.patroni[0]?.data).toBe('09-19')
-    expect(napoli?.stato).toBe('da-verificare')
+    expect(napoli?.stato).toBe('verificato')
+    expect(napoli?.fonte).toMatch(/^https:\/\/www\.comune\.napoli\.it\//)
+    expect(patroniDi('058091')?.stato).toBe('da-verificare')
   })
 
   it('il patrono del comune è festivo solo se si indica il comune', () => {
@@ -121,8 +123,9 @@ describe('patroni', () => {
     expect(isFestivo('2028-09-19', { comune: '063049' })).toBe(true)
   })
 
-  it('in modalità strict rifiuta i dati da verificare o mancanti', () => {
-    expect(() => isFestivo('2028-09-19', { comune: '063049', strict: true })).toThrow(/non ancora verificato/)
+  it('in modalità strict usa i dati verificati e rifiuta quelli da verificare o mancanti', () => {
+    expect(isFestivo('2028-09-19', { comune: '063049', strict: true })).toBe(true)
+    expect(() => isFestivo('2028-06-29', { comune: '058091', strict: true })).toThrow(/non ancora verificato/)
     expect(() => isFestivo('2028-09-19', { comune: '999999', strict: true })).toThrow(/non presente/)
   })
 
