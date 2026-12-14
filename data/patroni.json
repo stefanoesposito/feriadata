@@ -12,6 +12,22 @@
     "fonte": "https://www.comune.torino.it/schede-informative/festa-san-giovanni"
   },
   {
+    "istat": "005005",
+    "comune": "Asti",
+    "patroni": [
+      {
+        "nome": "San Secondo",
+        "data": {
+          "mese": 5,
+          "giornoSettimana": "martedì",
+          "ordinale": 1
+        }
+      }
+    ],
+    "stato": "verificato",
+    "fonte": "https://visit.asti.it/wp-content/uploads/2023/08/brochurePalio_2023_web.pdf"
+  },
+  {
     "istat": "007003",
     "comune": "Aosta",
     "patroni": [

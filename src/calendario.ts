@@ -9,6 +9,7 @@ import {
 } from './data.js'
 import { ANNO_MINIMO, FESTIVITA_NAZIONALI, inVigore } from './nazionali.js'
 import { normalizzaIstat, patroniDi, type StatoDato } from './patroni.js'
+import { risolviData, type DataFesta } from './regole.js'
 
 export interface Opzioni {
   /**
@@ -26,10 +27,11 @@ export interface Opzioni {
   /** Giorni di chiusura aggiuntivi (es. chiusure aziendali), formato `YYYY-MM-DD`. */
   chiusure?: readonly string[]
   /**
-   * Sostituisce le date del patrono del dataset con queste (`MM-DD`).
+   * Sostituisce le date del patrono del dataset con queste: date fisse (`MM-DD`)
+   * o regole (es. `{ mese: 5, giornoSettimana: 'martedì', ordinale: 1 }`).
    * Utile se il proprio contratto o accordo locale prevede una data diversa.
    */
-  patronoOverride?: readonly string[]
+  patronoOverride?: readonly DataFesta[]
 }
 
 export type TipoFestivita = 'nazionale' | 'patrono' | 'chiusura'
@@ -56,12 +58,10 @@ function festivitaPatrono(anno: number, opzioni: Opzioni): Festivita[] {
   const istat = normalizzaIstat(opzioni.comune)
 
   if (opzioni.patronoOverride) {
-    return opzioni.patronoOverride.map((mmdd) => ({
-      data: `${anno}-${mmdd}`,
-      nome: 'Santo patrono (impostato dall’utente)',
-      tipo: 'patrono' as const,
-      stato: 'verificato' as const,
-    }))
+    return opzioni.patronoOverride.flatMap((d) => {
+      const g = risolviData(d, anno)
+      return g ? [{ data: iso(g), nome: 'Santo patrono (impostato dall’utente)', tipo: 'patrono' as const, stato: 'verificato' as const }] : []
+    })
   }
 
   const voce = patroniDi(istat)
@@ -72,15 +72,17 @@ function festivitaPatrono(anno: number, opzioni: Opzioni): Festivita[] {
     )
   }
   if (!voce) return []
-  return voce.patroni.map((p) => {
+  return voce.patroni.flatMap((p) => {
+    const g = risolviData(p.data, anno)
+    if (!g) return []
     const f: Festivita = {
-      data: `${anno}-${p.data}`,
+      data: iso(g),
       nome: `${p.nome} (patrono di ${voce.comune})`,
       tipo: 'patrono',
       stato: voce.stato,
     }
     if (voce.fonte) f.fonte = voce.fonte
-    return f
+    return [f]
   })
 }
 

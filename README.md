@@ -52,7 +52,7 @@ Le date si passano come stringhe `YYYY-MM-DD` oppure come oggetti `Date` (letti 
 | --- | --- |
 | `comune` | Codice ISTAT del comune: aggiunge la festa del santo patrono. |
 | `strict` | Usa solo patroni verificati; se il dato manca o è da verificare lancia un errore. |
-| `patronoOverride` | Date del patrono da usare al posto del dataset (`['09-19']`). |
+| `patronoOverride` | Date del patrono da usare al posto del dataset: fisse (`['09-19']`) o regole (`[{ mese: 5, giornoSettimana: 'martedì', ordinale: 1 }]`). |
 | `sabatoLavorativo` | Il sabato conta come lavorativo. |
 | `chiusure` | Giorni di chiusura aggiuntivi (`['2027-12-24']`). |
 
@@ -72,7 +72,7 @@ Per ora il dataset è all'inizio. Il primo obiettivo sono tutti i capoluoghi di 
 - Gli anni supportati partono dal 2000.
 - I patroni possono essere incompleti o da verificare: per buste paga, scadenze legali e fiscali verifica sempre con le fonti ufficiali o con il tuo consulente. Usa `strict: true` per escludere i dati non verificati e `patronoOverride` per impostare la data corretta per il tuo caso.
 - Le regole sullo slittamento delle scadenze variano da adempimento ad adempimento: `scadenza` applica la regola generale, verifica quella specifica.
-- Casi non ancora gestiti: festività regionali particolari (es. Lunedì di Pentecoste in Alto Adige), feste patronali legate a date mobili, comuni con regole proprie.
+- Casi non ancora gestiti: festività regionali particolari (es. Lunedì di Pentecoste in Alto Adige) e comuni con regole proprie. Le feste patronali a data mobile (es. "primo martedì di maggio") sono supportate.
 
 Il software è fornito "così com'è", senza garanzie, come previsto dalla [licenza MIT](LICENSE).
 

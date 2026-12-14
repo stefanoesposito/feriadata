@@ -1,12 +1,13 @@
 import datiPatroni from '../data/patroni.json'
+import type { DataFesta } from './regole.js'
 
 /** Affidabilità di un dato sui patroni. */
 export type StatoDato = 'verificato' | 'da-verificare'
 
 export interface Patrono {
   nome: string
-  /** Giorno della festa, formato `MM-DD`. */
-  data: string
+  /** Giorno della festa: data fissa `MM-DD` oppure regola per le date mobili. */
+  data: DataFesta
 }
 
 export interface VocePatroni {
@@ -20,7 +21,7 @@ export interface VocePatroni {
 }
 
 const PATRONI: ReadonlyMap<string, VocePatroni> = new Map(
-  (datiPatroni as VocePatroni[]).map((v) => [v.istat, v]),
+  (datiPatroni as unknown as VocePatroni[]).map((v) => [v.istat, v]),
 )
 
 /**

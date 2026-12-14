@@ -30,7 +30,10 @@ Grazie! Il contributo più prezioso è aggiungere o correggere il **santo patron
 
 - **`verificato` solo con una fonte primaria** del comune linkata nel campo `fonte`.
 - **Non copiare da Wikipedia**: i suoi contenuti hanno una licenza (CC BY-SA) incompatibile con la licenza MIT del progetto. Wikipedia può aiutarti a trovare la fonte, ma il dato va preso dalla fonte stessa.
-- La `data` è il giorno di festa civile nel comune (`MM-DD`), che non sempre coincide con la festa liturgica del santo.
+- La `data` è il giorno di festa civile nel comune, che non sempre coincide con la festa liturgica del santo. Può essere:
+  - una data fissa: `"09-19"`;
+  - un giorno della settimana in un mese: `{ "mese": 5, "giornoSettimana": "martedì", "ordinale": 1 }` (primo martedì di maggio; `"ordinale": -1` = ultimo);
+  - un giorno legato alla Pasqua: `{ "pasqua": 50 }` (50 giorni dopo Pasqua, cioè il Lunedì di Pentecoste).
 - Più patroni festeggiati in giorni diversi vanno in più voci dell'array `patroni`.
 
 ## Codice
