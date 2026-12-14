@@ -235,6 +235,42 @@
     }
   },
   {
+    "istat": "082053",
+    "comune": "Palermo",
+    "provincia": "PA",
+    "patroni": [
+      {
+        "nome": "Santa Rosalia",
+        "tipo": "fissa",
+        "mese": 7,
+        "giorno": 15
+      }
+    ],
+    "fonte": {
+      "ente": "ERSU di Palermo",
+      "url": "https://www.ersupalermo.it/2026/07/14/chiusura-uffici-amministrativi-di-palermo-per-festivita-santa-patrona/",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "083048",
+    "comune": "Messina",
+    "provincia": "ME",
+    "patroni": [
+      {
+        "nome": "Madonna della Lettera",
+        "tipo": "fissa",
+        "mese": 6,
+        "giorno": 3
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Messina",
+      "url": "https://www.comune.messina.it/Novita/Comunicati/Festa-della-Madonna-della-Lettera-2026-tutte-le-modifiche-alla-viabilita-per-le-celebrazioni-del-3-giugno",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "084001",
     "comune": "Agrigento",
     "provincia": "AG",
@@ -249,6 +285,78 @@
     "fonte": {
       "ente": "Comune di Agrigento",
       "url": "https://comune.agrigento.it/wp-content/uploads/2024/02/GC_21_2024.pdf",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "087015",
+    "comune": "Catania",
+    "provincia": "CT",
+    "patroni": [
+      {
+        "nome": "Sant'Agata",
+        "tipo": "fissa",
+        "mese": 2,
+        "giorno": 5
+      }
+    ],
+    "fonte": {
+      "ente": "Autorità di Bacino del Distretto Idrografico della Sicilia (Regione Siciliana)",
+      "url": "https://www.regione.sicilia.it/la-regione-informa/chiusura-sede-catania-festivita-sant-agata-5-febbraio-2026",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "099014",
+    "comune": "Rimini",
+    "provincia": "RN",
+    "patroni": [
+      {
+        "nome": "San Gaudenzo",
+        "tipo": "fissa",
+        "mese": 10,
+        "giorno": 14
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Rimini",
+      "url": "https://www.comune.rimini.it/novita/notizie/dal-ttg-alle-celebrazioni-san-gaudenzo-dal-doppio-appuntamento-con-cavazzoni-serena",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "100005",
+    "comune": "Prato",
+    "provincia": "PO",
+    "patroni": [
+      {
+        "nome": "Madonna della Sacra Cintola",
+        "tipo": "fissa",
+        "mese": 9,
+        "giorno": 8
+      }
+    ],
+    "fonte": {
+      "ente": "Camera di commercio di Pistoia-Prato",
+      "url": "https://www.ptpo.camcom.it/news/comunica/2025/20250902-chiusura-8-settembre-po",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "109006",
+    "comune": "Fermo",
+    "provincia": "FM",
+    "patroni": [
+      {
+        "nome": "San Savino",
+        "tipo": "fissa",
+        "mese": 8,
+        "giorno": 16
+      }
+    ],
+    "fonte": {
+      "ente": "Provincia di Fermo",
+      "url": "https://www.provincia.fermo.it/notizie/comunicati-stampa/313",
       "verificatoIl": "2026-12-14"
     }
   }
