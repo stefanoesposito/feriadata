@@ -1,41 +1,5 @@
 [
   {
-    "istat": "002158",
-    "comune": "Vercelli",
-    "provincia": "VC",
-    "patroni": [
-      {
-        "nome": "Sant'Eusebio",
-        "tipo": "fissa",
-        "mese": 8,
-        "giorno": 1
-      }
-    ],
-    "fonte": {
-      "ente": "INAIL",
-      "url": "https://www.inail.it/portale/it/inail-comunica/avvisi/avviso.2024.07.avv-chiusura-sede-vercelli-santo-patrono.html",
-      "verificatoIl": null
-    }
-  },
-  {
-    "istat": "014061",
-    "comune": "Sondrio",
-    "provincia": "SO",
-    "patroni": [
-      {
-        "nome": "Santi Gervasio e Protasio",
-        "tipo": "fissa",
-        "mese": 6,
-        "giorno": 19
-      }
-    ],
-    "fonte": {
-      "ente": "Ministero della Cultura",
-      "url": "https://cultura.gov.it/luogo/archivio-di-stato-di-sondrio-1",
-      "verificatoIl": null
-    }
-  },
-  {
     "istat": "028060",
     "comune": "Padova",
     "provincia": "PD",
@@ -50,24 +14,6 @@
     "fonte": {
       "ente": "Comune di Padova",
       "url": "https://www.comune.padova.it/servizi/anagrafe-e-stato-civile/richiedere-unione-civile",
-      "verificatoIl": null
-    }
-  },
-  {
-    "istat": "030129",
-    "comune": "Udine",
-    "provincia": "UD",
-    "patroni": [
-      {
-        "nome": "Santi Ermacora e Fortunato",
-        "tipo": "fissa",
-        "mese": 7,
-        "giorno": 12
-      }
-    ],
-    "fonte": {
-      "ente": "FVG Strade",
-      "url": "https://www.fvgstrade.it/it/27316/venerdi-12-luglio-gli-uffici-della-sede-di-udine-sono-chiusi",
       "verificatoIl": null
     }
   },
@@ -90,60 +36,6 @@
     }
   },
   {
-    "istat": "040007",
-    "comune": "Cesena",
-    "provincia": "FC",
-    "patroni": [
-      {
-        "nome": "San Giovanni Battista",
-        "tipo": "fissa",
-        "mese": 6,
-        "giorno": 24
-      }
-    ],
-    "fonte": {
-      "ente": "Università di Bologna",
-      "url": "https://www.unibo.it/it/campus-cesena/presentazione-e-organizzazione/chiusure-o-riduzioni-orarie-delle-sedi-del-campus-di-cesena",
-      "verificatoIl": null
-    }
-  },
-  {
-    "istat": "042002",
-    "comune": "Ancona",
-    "provincia": "AN",
-    "patroni": [
-      {
-        "nome": "San Ciriaco",
-        "tipo": "fissa",
-        "mese": 5,
-        "giorno": 4
-      }
-    ],
-    "fonte": {
-      "ente": "Comune di Ancona",
-      "url": "https://comune.ancona.it/it/unita_organizzative/ufficio-economato",
-      "verificatoIl": null
-    }
-  },
-  {
-    "istat": "045003",
-    "comune": "Carrara",
-    "provincia": "MS",
-    "patroni": [
-      {
-        "nome": "San Ceccardo",
-        "tipo": "fissa",
-        "mese": 6,
-        "giorno": 16
-      }
-    ],
-    "fonte": {
-      "ente": "Regione Toscana – ARTI",
-      "url": "https://arti.toscana.it/w/chiusura-centro-per-l-impiego-di-carrara-per-la-festivita-del-santo-patrono-il-giorno-16-giugno",
-      "verificatoIl": null
-    }
-  },
-  {
     "istat": "048017",
     "comune": "Firenze",
     "provincia": "FI",
@@ -158,60 +50,6 @@
     "fonte": {
       "ente": "Comune di Firenze",
       "url": "https://cultura.comune.fi.it/dalle-redazioni/chiusura-biblioteche-comunali-fiorentine",
-      "verificatoIl": null
-    }
-  },
-  {
-    "istat": "055032",
-    "comune": "Terni",
-    "provincia": "TR",
-    "patroni": [
-      {
-        "nome": "San Valentino",
-        "tipo": "fissa",
-        "mese": 2,
-        "giorno": 14
-      }
-    ],
-    "fonte": {
-      "ente": "Ministero della Cultura – Archivio di Stato",
-      "url": "https://archiviodistatoterni.cultura.gov.it/?p=1021",
-      "verificatoIl": null
-    }
-  },
-  {
-    "istat": "081021",
-    "comune": "Trapani",
-    "provincia": "TP",
-    "patroni": [
-      {
-        "nome": "Sant'Alberto",
-        "tipo": "fissa",
-        "mese": 8,
-        "giorno": 7
-      }
-    ],
-    "fonte": {
-      "ente": "Regione Siciliana",
-      "url": "https://www.regione.sicilia.it/la-regione-informa/comunicazione-chiusura-sta-trapani-sede-trapani-festivita-santo-patrono-07082026",
-      "verificatoIl": null
-    }
-  },
-  {
-    "istat": "098031",
-    "comune": "Lodi",
-    "provincia": "LO",
-    "patroni": [
-      {
-        "nome": "San Bassiano",
-        "tipo": "fissa",
-        "mese": 1,
-        "giorno": 19
-      }
-    ],
-    "fonte": {
-      "ente": "ALER Pavia e Lodi",
-      "url": "https://alerpavialodi.it/utilita-e-informazioni/chiusura-uffici",
       "verificatoIl": null
     }
   },
