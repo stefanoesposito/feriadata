@@ -1,5 +1,11 @@
 # festivo
 
+## 0.5.1
+
+### Patch Changes
+
+- 5145d9d: Brindisi: lunedì dopo la prima domenica di settembre (ordinanza sindacale n. 51/2026).
+
 ## 0.5.0
 
 ### Minor Changes
