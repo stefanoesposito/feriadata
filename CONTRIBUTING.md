@@ -5,10 +5,12 @@ Grazie! Il contributo più prezioso è aggiungere o correggere il **santo patron
 ## Aggiungere o correggere un patrono
 
 1. Trova il **codice ISTAT** del comune (6 cifre, es. `063049` per Napoli). È nell'elenco dei comuni pubblicato dall'ISTAT.
-2. Trova una **fonte primaria**, in ordine di preferenza:
-   - lo statuto comunale (la raccolta ufficiale è sul portale del Ministero dell'Interno);
-   - una delibera del comune;
-   - il sito istituzionale del comune.
+2. Trova una **fonte primaria**: un atto o una pagina ufficiale del comune che indichi il patrono e il giorno di festa. Per esempio:
+   - il sito istituzionale del comune (pagina sulla festa patronale, avvisi di chiusura degli uffici);
+   - un'ordinanza, una delibera o un atto pubblicato all'albo pretorio;
+   - lo statuto comunale (la raccolta ufficiale è sul portale del Ministero dell'Interno), anche se molti statuti non nominano il patrono.
+
+   Giornali, blog, siti turistici e siti di calendari **non** bastano per lo stato `verificato`: possono aiutarti a trovare la fonte, ma non la sostituiscono.
 3. Aggiungi o modifica la voce in [`data/patroni.json`](data/patroni.json), mantenendo l'ordine per codice ISTAT:
 
 ```json
@@ -26,7 +28,7 @@ Grazie! Il contributo più prezioso è aggiungere o correggere il **santo patron
 
 ### Regole sui dati
 
-- **`verificato` solo con una fonte primaria** linkata nel campo `fonte`.
+- **`verificato` solo con una fonte primaria** del comune linkata nel campo `fonte`.
 - **Non copiare da Wikipedia**: i suoi contenuti hanno una licenza (CC BY-SA) incompatibile con la licenza MIT del progetto. Wikipedia può aiutarti a trovare la fonte, ma il dato va preso dalla fonte stessa.
 - La `data` è il giorno di festa civile nel comune (`MM-DD`), che non sempre coincide con la festa liturgica del santo.
 - Più patroni festeggiati in giorni diversi vanno in più voci dell'array `patroni`.
