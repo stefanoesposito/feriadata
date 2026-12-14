@@ -1,5 +1,11 @@
 # festivo
 
+## 0.5.2
+
+### Patch Changes
+
+- 33fdd01: Gorizia: Santi Ilario e Taziano, 16 marzo (Comune di Gorizia).
+
 ## 0.5.1
 
 ### Patch Changes
