@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 /**
- * Scarica da Wikidata (licenza CC0) i santi patroni dei comuni italiani
+ * Scarica i santi patroni dei comuni italiani dai dati di Wikidata (licenza CC0)
  * e scrive una BOZZA in data/bozza-wikidata.json.
+ *
+ * La query va su QLever (Università di Friburgo), che espone gli stessi dati
+ * di Wikidata aggiornati quasi in tempo reale e regge query grandi in una sola
+ * richiesta, senza pesare sul servizio di Wikidata.
  *
  * La bozza NON finisce nella libreria: è un elenco di lavoro da verificare
  * sulle fonti primarie (statuti, delibere) prima di copiare una voce in
@@ -13,28 +17,30 @@
 import { writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 
-const ENDPOINT = 'https://query.wikidata.org/sparql'
+const ENDPOINT = 'https://qlever.cs.uni-freiburg.de/api/wikidata'
 const USER_AGENT = 'festivo-bozza-patroni/0.1 (https://github.com/stefanoesposito/festivo)'
 
-// Comuni italiani attivi (Q747074) con codice ISTAT (P635) di UNA provincia
-// (codici da P*1000 a P*1000+999), con il santo patrono (P417) e il giorno
-// di festa del santo (P841) se presenti. Una query per provincia resta leggera:
-// una query unica su tutta Italia supera il tempo limite di Wikidata.
-const queryProvincia = (p) => `
+// Tutti i comuni italiani attivi (Q747074) con codice ISTAT (P635), il santo
+// patrono (P417) se presente e il giorno di festa del santo (P841).
+// Le etichette in italiano si leggono da rdfs:label (QLever non ha il "label service").
+const QUERY = `
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?comune ?comuneLabel ?istat ?santo ?santoLabel ?festaLabel WHERE {
   ?comune wdt:P31 wd:Q747074 ;
           wdt:P635 ?istat .
-  FILTER(xsd:integer(?istat) >= ${p * 1000} && xsd:integer(?istat) < ${(p + 1) * 1000})
   FILTER NOT EXISTS { ?comune wdt:P576 ?soppresso }
+  OPTIONAL { ?comune rdfs:label ?comuneLabel . FILTER(LANG(?comuneLabel) = "it") }
   OPTIONAL {
     ?comune wdt:P417 ?santo .
-    OPTIONAL { ?santo wdt:P841 ?festa . }
+    OPTIONAL { ?santo rdfs:label ?santoLabel . FILTER(LANG(?santoLabel) = "it") }
+    OPTIONAL {
+      ?santo wdt:P841 ?festa .
+      ?festa rdfs:label ?festaLabel . FILTER(LANG(?festaLabel) = "it")
+    }
   }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "it,en". }
 }`
-
-/** Codici provincia ISTAT: da 001 a 111 (alcuni numeri non sono usati). */
-const ULTIMA_PROVINCIA = 111
 
 const MESI = {
   gennaio: 1, febbraio: 2, marzo: 3, aprile: 4, maggio: 5, giugno: 6,
@@ -70,7 +76,7 @@ async function sparql(query, tentativi = 5) {
       try {
         return JSON.parse(await risposta.text()).results.bindings
       } catch {
-        if (i === tentativi) throw new Error('Wikidata ha restituito una risposta incompleta')
+        if (i === tentativi) throw new Error('Il server ha restituito una risposta incompleta')
         console.log(`  risposta incompleta, riprovo (tentativo ${i + 1}/${tentativi})…`)
         await attesa(5000 * i)
         continue
@@ -78,10 +84,10 @@ async function sparql(query, tentativi = 5) {
     }
     const temporaneo = risposta.status === 429 || risposta.status >= 500
     if (!temporaneo || i === tentativi) {
-      throw new Error(`Wikidata ha risposto ${risposta.status} ${risposta.statusText}`)
+      throw new Error(`Il server ha risposto ${risposta.status} ${risposta.statusText}`)
     }
     const secondi = Number(risposta.headers.get('retry-after')) || 5 * i
-    console.log(`  Wikidata ${risposta.status}, riprovo tra ${secondi}s (tentativo ${i + 1}/${tentativi})…`)
+    console.log(`  Il server ha risposto ${risposta.status}, riprovo tra ${secondi}s (tentativo ${i + 1}/${tentativi})…`)
     await attesa(secondi * 1000)
   }
 }
@@ -89,13 +95,9 @@ async function sparql(query, tentativi = 5) {
 const qid = (uri) => uri.split('/').pop()
 
 async function main() {
-  console.log('Interrogo Wikidata, una provincia alla volta…')
-  const righe = []
-  for (let p = 1; p <= ULTIMA_PROVINCIA; p++) {
-    righe.push(...(await sparql(queryProvincia(p))))
-    if (p % 10 === 0) console.log(`  province fino a ${String(p).padStart(3, '0')}: ${righe.length} righe`)
-    await attesa(500)
-  }
+  console.log('Interrogo i dati di Wikidata tramite QLever…')
+  const righe = await sparql(QUERY)
+  console.log(`  ${righe.length} righe ricevute`)
 
   /** @type {Map<string, any>} */
   const perComune = new Map()
@@ -104,14 +106,14 @@ async function main() {
     if (!/^\d{6}$/.test(istat)) continue
     const voce = perComune.get(istat) ?? {
       istat,
-      comune: r.comuneLabel.value,
+      comune: r.comuneLabel?.value ?? qid(r.comune.value),
       patroni: new Map(),
       wikidata: `https://www.wikidata.org/wiki/${qid(r.comune.value)}`,
     }
     perComune.set(istat, voce)
     if (!r.santo) continue
     const idSanto = qid(r.santo.value)
-    const santo = voce.patroni.get(idSanto) ?? { nome: r.santoLabel.value, date: new Set() }
+    const santo = voce.patroni.get(idSanto) ?? { nome: r.santoLabel?.value ?? idSanto, date: new Set() }
     const data = daEtichettaGiorno(r.festaLabel?.value)
     if (data) santo.date.add(data)
     voce.patroni.set(idSanto, santo)
