@@ -1,5 +1,11 @@
 # festivo
 
+## 0.3.1
+
+### Patch Changes
+
+- c2823a3: Patroni verificati con fonti dei Comuni: Bergamo (26 agosto), Brescia (15 febbraio).
+
 ## 0.3.0
 
 ### Minor Changes
