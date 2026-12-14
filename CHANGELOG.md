@@ -1,5 +1,15 @@
 # festivo
 
+## 0.5.0
+
+### Minor Changes
+
+- 91eb0f7: Nuovo tipo di data `annuale`: per le feste che cambiano ogni anno senza una regola certa si elencano le date documentate anno per anno, ognuna con la sua fonte. Negli anni non elencati la festa non viene calcolata.
+
+### Patch Changes
+
+- 4c67c58: Patroni verificati: Bari (8 maggio) e Bolzano (Lunedì di Pentecoste).
+
 ## 0.4.3
 
 ### Patch Changes
