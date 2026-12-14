@@ -163,6 +163,24 @@
     }
   },
   {
+    "istat": "023091",
+    "comune": "Verona",
+    "provincia": "VR",
+    "patroni": [
+      {
+        "nome": "San Zeno",
+        "tipo": "fissa",
+        "mese": 5,
+        "giorno": 21
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Verona",
+      "url": "https://ufficiostampa.comune.verona.it/nqcontent.cfm?a_id=9561&id_com=115",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "025006",
     "comune": "Belluno",
     "provincia": "BL",
@@ -181,6 +199,24 @@
     }
   },
   {
+    "istat": "027042",
+    "comune": "Venezia",
+    "provincia": "VE",
+    "patroni": [
+      {
+        "nome": "Madonna della Salute",
+        "tipo": "fissa",
+        "mese": 11,
+        "giorno": 21
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Venezia",
+      "url": "https://www.comune.venezia.it/it/content/orari-11",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "037006",
     "comune": "Bologna",
     "provincia": "BO",
@@ -195,6 +231,78 @@
     "fonte": {
       "ente": "Camera di commercio di Bologna",
       "url": "https://www.bo.camcom.gov.it/it/print/4410",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "039014",
+    "comune": "Ravenna",
+    "provincia": "RA",
+    "patroni": [
+      {
+        "nome": "Sant'Apollinare",
+        "tipo": "fissa",
+        "mese": 7,
+        "giorno": 23
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Ravenna",
+      "url": "https://comune.ravenna.it/novita/comunicato-stampa/navetto-mare-fino-al-30-agosto-e-attiva-la-nuova-linea-67-che-collega-il-parcheggio-di-punta-marina-con-via-della-fontana-e-via-dei-campeggi/",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "041044",
+    "comune": "Pesaro",
+    "provincia": "PU",
+    "patroni": [
+      {
+        "nome": "San Terenzio",
+        "tipo": "fissa",
+        "mese": 9,
+        "giorno": 24
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Pesaro",
+      "url": "https://www.comune.pesaro.pu.it/novita-in-comune/dettaglio/news/pesaro-celebra-il-suo-patrono-biancani-alla-processione-e-alla-santa-messa/?cHash=bfdd09f1112369c8aa7e9f65a74039ff&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "045010",
+    "comune": "Massa",
+    "provincia": "MS",
+    "patroni": [
+      {
+        "nome": "San Francesco d'Assisi",
+        "tipo": "fissa",
+        "mese": 10,
+        "giorno": 4
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Massa",
+      "url": "https://portale.comune.massa.ms.it/novita/san-francesco-una-citta-e-il-suo-patrono",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "046017",
+    "comune": "Lucca",
+    "provincia": "LU",
+    "patroni": [
+      {
+        "nome": "San Paolino",
+        "tipo": "fissa",
+        "mese": 7,
+        "giorno": 12
+      }
+    ],
+    "fonte": {
+      "ente": "Camera di Commercio Toscana Nord-Ovest",
+      "url": "https://tno.camcom.it/notizie/avvisi/2022/chiusura-festivita-del-santo-patrono-sede-di-lucca",
       "verificatoIl": "2026-12-14"
     }
   },
@@ -249,6 +357,26 @@
     "fonte": {
       "ente": "Università della Campania Luigi Vanvitelli, Dipartimento di Matematica e Fisica",
       "url": "https://www.matfis.unicampania.it/dipartimento/avvisi/520-chiusura-per-festivita-del-santo-patrono-di-caserta",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "063045",
+    "comune": "Melito di Napoli",
+    "provincia": "NA",
+    "patroni": [
+      {
+        "nome": "Santo Stefano",
+        "tipo": "giorno-settimana",
+        "mese": 10,
+        "giornoSettimana": "domenica",
+        "ordinale": 2,
+        "scostamento": 1
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Melito di Napoli",
+      "url": "https://comune.melito.na.it/novita/chiusura-degli-uffici-comunali-per-la-festivit-patronale-di-santo-stefano/",
       "verificatoIl": "2026-12-14"
     }
   },

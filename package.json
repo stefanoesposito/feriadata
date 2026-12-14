@@ -58,7 +58,8 @@
     "changeset": "changeset",
     "release": "npm run build && changeset publish",
     "dati:bozza": "node scripts/bozza-wikidata.mjs",
-    "dati:capoluoghi": "node scripts/capoluoghi.mjs"
+    "dati:capoluoghi": "node scripts/capoluoghi.mjs",
+    "dati:verifica": "node scripts/verifica-fonti.mjs"
   },
   "publishConfig": {
     "access": "public"
