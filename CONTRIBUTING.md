@@ -8,7 +8,10 @@ Grazie! Il contributo più prezioso è aggiungere o correggere il **santo patron
 2. Trova una **fonte primaria**: un atto o una pagina ufficiale del comune che indichi il patrono e il giorno di festa. Per esempio:
    - il sito istituzionale del comune (pagina sulla festa patronale, avvisi di chiusura degli uffici);
    - un'ordinanza, una delibera o un atto pubblicato all'albo pretorio;
-   - lo statuto comunale (la raccolta ufficiale è sul portale del Ministero dell'Interno), anche se molti statuti non nominano il patrono.
+   - lo statuto comunale (la raccolta ufficiale è sul portale del Ministero dell'Interno), anche se molti statuti non nominano il patrono;
+   - in mancanza di fonti del comune, un avviso ufficiale di **un altro ente pubblico con sede in quella città** (Camera di commercio, ufficio scolastico, tribunale, università, uffici regionali o statali) che chiude **per la festa del Santo Patrono** in quella data.
+
+   Se le fonti si contraddicono sulla data, lascia il comune fuori da `patroni.json` e apri una issue.
 
    Giornali, blog, siti turistici e siti di calendari **non** bastano per lo stato `verificato`: possono aiutarti a trovare la fonte, ma non la sostituiscono.
 3. Aggiungi o modifica la voce in [`data/patroni.json`](data/patroni.json), mantenendo l'ordine per codice ISTAT:
