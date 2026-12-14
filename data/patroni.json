@@ -1398,6 +1398,26 @@
     }
   },
   {
+    "istat": "074001",
+    "comune": "Brindisi",
+    "provincia": "BR",
+    "patroni": [
+      {
+        "nome": "Santi Teodoro e Lorenzo",
+        "tipo": "giorno-settimana",
+        "mese": 9,
+        "giornoSettimana": "domenica",
+        "ordinale": 1,
+        "scostamento": 1
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Brindisi, ordinanza sindacale n. 51/2026",
+      "url": "https://www.comune.brindisi.it/wp-content/uploads/2026/08/O.S.-n51_2026-Chiusura-uffici-SS.Patroni-2026.pdf",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "075035",
     "comune": "Lecce",
     "provincia": "LE",

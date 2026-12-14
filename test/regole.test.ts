@@ -87,3 +87,11 @@ describe('tipo annuale', () => {
     expect(festivita(2027, { comune: '074001', patronoOverride: [regola] }).some((f) => f.tipo === 'patrono')).toBe(false)
   })
 })
+
+describe('dati: Brindisi', () => {
+  it('lunedì dopo la prima domenica di settembre', async () => {
+    const { festivita } = await import('../src/index')
+    expect(festivita(2026, { comune: '074001' }).some((f) => f.data === '2026-09-07')).toBe(true)
+    expect(festivita(2025, { comune: '074001' }).some((f) => f.data === '2025-09-08')).toBe(true)
+  })
+})
