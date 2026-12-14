@@ -12,6 +12,18 @@
     "fonte": "https://www.comune.torino.it/schede-informative/festa-san-giovanni"
   },
   {
+    "istat": "007003",
+    "comune": "Aosta",
+    "patroni": [
+      {
+        "nome": "San Grato",
+        "data": "09-07"
+      }
+    ],
+    "stato": "verificato",
+    "fonte": "https://comune.aosta.it/en/page/61936"
+  },
+  {
     "istat": "015146",
     "comune": "Milano",
     "patroni": [
@@ -22,6 +34,18 @@
     ],
     "stato": "verificato",
     "fonte": "https://www2.comune.milano.it/web/lingue/segreteria/calendario-scolastico"
+  },
+  {
+    "istat": "051002",
+    "comune": "Arezzo",
+    "patroni": [
+      {
+        "nome": "San Donato",
+        "data": "08-07"
+      }
+    ],
+    "stato": "verificato",
+    "fonte": "https://www.comune.arezzo.it/sites/default/files/ord_756_fiera_di_san_donato_07.08.2023_intitolazione_terrazza_del_palazzo_provinciale_a_san_donato.pdf"
   },
   {
     "istat": "058091",
@@ -46,5 +70,29 @@
     ],
     "stato": "verificato",
     "fonte": "https://www.comune.napoli.it/novita/limitazioni-vendita-bevande-festeggiamenti-san-gennaro/"
+  },
+  {
+    "istat": "064008",
+    "comune": "Avellino",
+    "patroni": [
+      {
+        "nome": "Santi Modestino, Fiorentino e Flaviano",
+        "data": "02-14"
+      }
+    ],
+    "stato": "verificato",
+    "fonte": "https://www.comune.avellino.it/pdf/ufficiostampa/comunicati/cs_2621_20250213.pdf"
+  },
+  {
+    "istat": "084001",
+    "comune": "Agrigento",
+    "patroni": [
+      {
+        "nome": "San Gerlando",
+        "data": "02-25"
+      }
+    ],
+    "stato": "verificato",
+    "fonte": "https://comune.agrigento.it/wp-content/uploads/2024/02/GC_21_2024.pdf"
   }
 ]
