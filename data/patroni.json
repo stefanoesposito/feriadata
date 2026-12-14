@@ -1,0 +1,30 @@
+[
+  {
+    "istat": "001272",
+    "comune": "Torino",
+    "patroni": [{ "nome": "San Giovanni Battista", "data": "06-24" }],
+    "stato": "da-verificare",
+    "fonte": null
+  },
+  {
+    "istat": "015146",
+    "comune": "Milano",
+    "patroni": [{ "nome": "Sant'Ambrogio", "data": "12-07" }],
+    "stato": "da-verificare",
+    "fonte": null
+  },
+  {
+    "istat": "058091",
+    "comune": "Roma",
+    "patroni": [{ "nome": "Santi Pietro e Paolo", "data": "06-29" }],
+    "stato": "da-verificare",
+    "fonte": null
+  },
+  {
+    "istat": "063049",
+    "comune": "Napoli",
+    "patroni": [{ "nome": "San Gennaro", "data": "09-19" }],
+    "stato": "da-verificare",
+    "fonte": null
+  }
+]

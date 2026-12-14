@@ -1,0 +1,71 @@
+{
+  "name": "festivo",
+  "version": "0.0.0",
+  "description": "Calendario lavorativo italiano: festività nazionali, santi patroni per comune, giorni lavorativi e scadenze. Italian public holidays, patron saints and business days.",
+  "keywords": [
+    "festivi",
+    "festività",
+    "giorni lavorativi",
+    "santo patrono",
+    "calendario",
+    "italia",
+    "italian holidays",
+    "public holidays italy",
+    "business days italy",
+    "patron saint",
+    "working days"
+  ],
+  "license": "MIT",
+  "author": "Stefano Esposito <stefanoesposito75@gmail.com>",
+  "homepage": "https://github.com/stefanoesposito/festivo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stefanoesposito/festivo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stefanoesposito/festivo/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build",
+    "changeset": "changeset",
+    "release": "npm run build && changeset publish"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

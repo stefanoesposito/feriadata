@@ -1,0 +1,31 @@
+name: Patrono mancante o sbagliato
+description: Segnala il santo patrono di un comune da aggiungere o correggere
+title: "Patrono: <comune>"
+labels: ["dati", "good first issue"]
+body:
+  - type: input
+    id: comune
+    attributes:
+      label: Comune e provincia
+      placeholder: Napoli (NA)
+    validations:
+      required: true
+  - type: input
+    id: istat
+    attributes:
+      label: Codice ISTAT (se lo conosci)
+      placeholder: "063049"
+  - type: input
+    id: patrono
+    attributes:
+      label: Santo patrono e giorno di festa
+      placeholder: San Gennaro, 19 settembre
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Link allo statuto comunale, a una delibera o al sito del comune.
+    validations:
+      required: true

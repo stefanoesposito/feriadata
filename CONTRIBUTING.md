@@ -1,0 +1,41 @@
+# Contribuire a festivo
+
+Grazie! Il contributo più prezioso è aggiungere o correggere il **santo patrono del tuo comune**.
+
+## Aggiungere o correggere un patrono
+
+1. Trova il **codice ISTAT** del comune (6 cifre, es. `063049` per Napoli). È nell'elenco dei comuni pubblicato dall'ISTAT.
+2. Trova una **fonte primaria**, in ordine di preferenza:
+   - lo statuto comunale (la raccolta ufficiale è sul portale del Ministero dell'Interno);
+   - una delibera del comune;
+   - il sito istituzionale del comune.
+3. Aggiungi o modifica la voce in [`data/patroni.json`](data/patroni.json), mantenendo l'ordine per codice ISTAT:
+
+```json
+{
+  "istat": "063049",
+  "comune": "Napoli",
+  "patroni": [{ "nome": "San Gennaro", "data": "09-19" }],
+  "stato": "verificato",
+  "fonte": "https://link-allo-statuto-o-alla-delibera"
+}
+```
+
+4. Esegui `npx changeset`, scegli `patch` e scrivi ad esempio "Patrono di Napoli verificato".
+5. Apri la pull request.
+
+### Regole sui dati
+
+- **`verificato` solo con una fonte primaria** linkata nel campo `fonte`.
+- **Non copiare da Wikipedia**: i suoi contenuti hanno una licenza (CC BY-SA) incompatibile con la licenza MIT del progetto. Wikipedia può aiutarti a trovare la fonte, ma il dato va preso dalla fonte stessa.
+- La `data` è il giorno di festa civile nel comune (`MM-DD`), che non sempre coincide con la festa liturgica del santo.
+- Più patroni festeggiati in giorni diversi vanno in più voci dell'array `patroni`.
+
+## Codice
+
+```sh
+npm install
+npm run check
+```
+
+Ogni modifica al comportamento deve avere un test. Ogni modifica che finisce in una release deve avere un changeset (`npx changeset`).
