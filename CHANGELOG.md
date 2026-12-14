@@ -1,5 +1,11 @@
 # festivo
 
+## 0.2.0
+
+### Minor Changes
+
+- d06d1b2: Patroni con data mobile: regole come "primo martedì di maggio" o "50 giorni dopo Pasqua", anche in `patronoOverride`. Nuovi tipi `DataFesta` e `RegolaData`. Patrono di Asti (primo martedì di maggio) verificato.
+
 ## 0.1.4
 
 ### Patch Changes
