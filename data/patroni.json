@@ -1155,24 +1155,6 @@
     }
   },
   {
-    "istat": "072006",
-    "comune": "Bari",
-    "provincia": "BA",
-    "patroni": [
-      {
-        "nome": "San Nicola",
-        "tipo": "fissa",
-        "mese": 5,
-        "giorno": 8
-      }
-    ],
-    "fonte": {
-      "ente": "Istituto comprensivo statale Umberto I",
-      "url": "https://www.umbertoibari.edu.it/pagine/adattamento-calendario-scolastico-2026-2027-si-riparte-il-17-settembre-2026-seguiranno-orari-dettagliati-delle-attivit-didattiche",
-      "verificatoIl": "2026-12-14"
-    }
-  },
-  {
     "istat": "073027",
     "comune": "Taranto",
     "provincia": "TA",
