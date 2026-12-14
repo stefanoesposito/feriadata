@@ -16,23 +16,25 @@ import { pathToFileURL } from 'node:url'
 const ENDPOINT = 'https://query.wikidata.org/sparql'
 const USER_AGENT = 'festivo-bozza-patroni/0.1 (https://github.com/stefanoesposito/festivo)'
 
-// Comuni italiani attivi (Q747074) con codice ISTAT (P635) e santo patrono (P417).
-// Per ogni santo, se presente, il giorno di festa (P841).
-const QUERY_PATRONI = `
+// Comuni italiani attivi (Q747074) con codice ISTAT (P635) di UNA provincia
+// (codici da P*1000 a P*1000+999), con il santo patrono (P417) e il giorno
+// di festa del santo (P841) se presenti. Una query per provincia resta leggera:
+// una query unica su tutta Italia supera il tempo limite di Wikidata.
+const queryProvincia = (p) => `
 SELECT ?comune ?comuneLabel ?istat ?santo ?santoLabel ?festaLabel WHERE {
   ?comune wdt:P31 wd:Q747074 ;
-          wdt:P635 ?istat ;
-          wdt:P417 ?santo .
+          wdt:P635 ?istat .
+  FILTER(xsd:integer(?istat) >= ${p * 1000} && xsd:integer(?istat) < ${(p + 1) * 1000})
   FILTER NOT EXISTS { ?comune wdt:P576 ?soppresso }
-  OPTIONAL { ?santo wdt:P841 ?festa . }
+  OPTIONAL {
+    ?comune wdt:P417 ?santo .
+    OPTIONAL { ?santo wdt:P841 ?festa . }
+  }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "it,en". }
 }`
 
-const QUERY_TOTALE = `
-SELECT (COUNT(DISTINCT ?comune) AS ?n) WHERE {
-  ?comune wdt:P31 wd:Q747074 ; wdt:P635 ?istat .
-  FILTER NOT EXISTS { ?comune wdt:P576 ?soppresso }
-}`
+/** Codici provincia ISTAT: da 001 a 111 (alcuni numeri non sono usati). */
+const ULTIMA_PROVINCIA = 111
 
 const MESI = {
   gennaio: 1, febbraio: 2, marzo: 3, aprile: 4, maggio: 5, giugno: 6,
@@ -63,7 +65,17 @@ async function sparql(query, tentativi = 5) {
       },
       body: new URLSearchParams({ query, format: 'json' }),
     })
-    if (risposta.ok) return (await risposta.json()).results.bindings
+    if (risposta.ok) {
+      // Su timeout Wikidata può rispondere 200 con un JSON troncato: lo trattiamo come errore temporaneo.
+      try {
+        return JSON.parse(await risposta.text()).results.bindings
+      } catch {
+        if (i === tentativi) throw new Error('Wikidata ha restituito una risposta incompleta')
+        console.log(`  risposta incompleta, riprovo (tentativo ${i + 1}/${tentativi})…`)
+        await attesa(5000 * i)
+        continue
+      }
+    }
     const temporaneo = risposta.status === 429 || risposta.status >= 500
     if (!temporaneo || i === tentativi) {
       throw new Error(`Wikidata ha risposto ${risposta.status} ${risposta.statusText}`)
@@ -77,11 +89,13 @@ async function sparql(query, tentativi = 5) {
 const qid = (uri) => uri.split('/').pop()
 
 async function main() {
-  console.log('Interrogo Wikidata…')
-  const righe = await sparql(QUERY_PATRONI)
-  console.log(`  ${righe.length} righe ricevute, conto il totale dei comuni…`)
-  const totale = await sparql(QUERY_TOTALE)
-  const totaleComuni = Number(totale[0]?.n.value ?? 0)
+  console.log('Interrogo Wikidata, una provincia alla volta…')
+  const righe = []
+  for (let p = 1; p <= ULTIMA_PROVINCIA; p++) {
+    righe.push(...(await sparql(queryProvincia(p))))
+    if (p % 10 === 0) console.log(`  province fino a ${String(p).padStart(3, '0')}: ${righe.length} righe`)
+    await attesa(500)
+  }
 
   /** @type {Map<string, any>} */
   const perComune = new Map()
@@ -94,6 +108,8 @@ async function main() {
       patroni: new Map(),
       wikidata: `https://www.wikidata.org/wiki/${qid(r.comune.value)}`,
     }
+    perComune.set(istat, voce)
+    if (!r.santo) continue
     const idSanto = qid(r.santo.value)
     const santo = voce.patroni.get(idSanto) ?? { nome: r.santoLabel.value, date: new Set() }
     const data = daEtichettaGiorno(r.festaLabel?.value)
@@ -102,7 +118,9 @@ async function main() {
     perComune.set(istat, voce)
   }
 
+  const totaleComuni = perComune.size
   const bozza = [...perComune.values()]
+    .filter((v) => v.patroni.size > 0)
     .map((v) => ({
       istat: v.istat,
       comune: v.comune,
