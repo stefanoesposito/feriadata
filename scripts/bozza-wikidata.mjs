@@ -49,21 +49,38 @@ export function daEtichettaGiorno(etichetta) {
   return `${String(mese).padStart(2, '0')}-${String(giorno).padStart(2, '0')}`
 }
 
-async function sparql(query) {
-  const url = `${ENDPOINT}?format=json&query=${encodeURIComponent(query)}`
-  const risposta = await fetch(url, {
-    headers: { Accept: 'application/sparql-results+json', 'User-Agent': USER_AGENT },
-  })
-  if (!risposta.ok) throw new Error(`Wikidata ha risposto ${risposta.status} ${risposta.statusText}`)
-  const json = await risposta.json()
-  return json.results.bindings
+const attesa = (ms) => new Promise((r) => setTimeout(r, ms))
+
+/** Interroga Wikidata via POST, riprovando su errori temporanei (429, 5xx). */
+async function sparql(query, tentativi = 5) {
+  for (let i = 1; i <= tentativi; i++) {
+    const risposta = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/sparql-results+json',
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': USER_AGENT,
+      },
+      body: new URLSearchParams({ query, format: 'json' }),
+    })
+    if (risposta.ok) return (await risposta.json()).results.bindings
+    const temporaneo = risposta.status === 429 || risposta.status >= 500
+    if (!temporaneo || i === tentativi) {
+      throw new Error(`Wikidata ha risposto ${risposta.status} ${risposta.statusText}`)
+    }
+    const secondi = Number(risposta.headers.get('retry-after')) || 5 * i
+    console.log(`  Wikidata ${risposta.status}, riprovo tra ${secondi}s (tentativo ${i + 1}/${tentativi})…`)
+    await attesa(secondi * 1000)
+  }
 }
 
 const qid = (uri) => uri.split('/').pop()
 
 async function main() {
   console.log('Interrogo Wikidata…')
-  const [righe, totale] = await Promise.all([sparql(QUERY_PATRONI), sparql(QUERY_TOTALE)])
+  const righe = await sparql(QUERY_PATRONI)
+  console.log(`  ${righe.length} righe ricevute, conto il totale dei comuni…`)
+  const totale = await sparql(QUERY_TOTALE)
   const totaleComuni = Number(totale[0]?.n.value ?? 0)
 
   /** @type {Map<string, any>} */
