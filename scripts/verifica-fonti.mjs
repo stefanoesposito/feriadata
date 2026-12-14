@@ -17,7 +17,7 @@ export function paroleChiave(nome) {
 
 export function controlla(testo, patrono) {
   const t = pulisci(testo);
-  const nome = paroleChiave(patrono.nome).some((w) => t.includes(w));
+  const nome = paroleChiave(patrono.nome).some((w) => t.includes(w)) || /\bpatron[oaie]\b|festa patronale|festivita patronale/.test(t);
   let data = true;
   if (patrono.tipo === 'fissa') {
     const g = patrono.giorno, m = patrono.mese, mm = String(m).padStart(2, '0'), gg = String(g).padStart(2, '0');

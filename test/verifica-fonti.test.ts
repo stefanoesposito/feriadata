@@ -13,3 +13,10 @@ describe('verifica-fonti', () => {
     expect(paroleChiave('Madonna della Sacra Cintola')).toEqual(['sacra', 'cintola']);
   });
 });
+
+describe('verifica-fonti: avvisi generici', () => {
+  it('accetta "Santo Patrono" al posto del nome', () => {
+    const p = { nome: 'Sant’Eusebio', tipo: 'fissa', mese: 8, giorno: 1 };
+    expect(controlla('Sede chiusa il 1° agosto per la festività del Santo Patrono', p)).toEqual({ nome: true, data: true });
+  });
+});
