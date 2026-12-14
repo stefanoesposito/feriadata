@@ -181,24 +181,6 @@
     }
   },
   {
-    "istat": "026086",
-    "comune": "Treviso",
-    "provincia": "TV",
-    "patroni": [
-      {
-        "nome": "San Liberale",
-        "tipo": "fissa",
-        "mese": 4,
-        "giorno": 27
-      }
-    ],
-    "fonte": {
-      "ente": "Ufficio scolastico regionale per il Veneto, ambito di Treviso",
-      "url": "https://treviso.istruzioneveneto.gov.it/avviso-per-il-pubblico-33",
-      "verificatoIl": "2026-12-14"
-    }
-  },
-  {
     "istat": "037006",
     "comune": "Bologna",
     "provincia": "BO",
@@ -266,7 +248,7 @@
     ],
     "fonte": {
       "ente": "Università della Campania Luigi Vanvitelli, Dipartimento di Matematica e Fisica",
-      "url": "https://www.matematicaefisica.unicampania.it/dipartimento/avvisi/520-chiusura-per-festivita-del-santo-patrono-di-caserta",
+      "url": "https://www.matfis.unicampania.it/dipartimento/avvisi/520-chiusura-per-festivita-del-santo-patrono-di-caserta",
       "verificatoIl": "2026-12-14"
     }
   },
@@ -427,8 +409,8 @@
       }
     ],
     "fonte": {
-      "ente": "Genio Civile di Caltanissetta (Regione Siciliana)",
-      "url": "https://regione.sicilia.it/la-regione-informa/avviso-chiusura-temporanea-ufficio-regionale-genio-civile-servizio-caltanissetta-festivita-santo-patrono-29092026",
+      "ente": "Motorizzazione civile di Caltanissetta (Regione Siciliana)",
+      "url": "https://www.regione.sicilia.it/la-regione-informa/avviso-serv-provle-mot-civile-caltanissetta-chiusura-uffici-festivita-santo-patrono-29092025",
       "verificatoIl": "2026-12-14"
     }
   },
