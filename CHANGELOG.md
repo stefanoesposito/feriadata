@@ -1,5 +1,11 @@
 # festivo
 
+## 0.3.2
+
+### Patch Changes
+
+- 7120b16: Patroni verificati con fonti di enti pubblici delle città: Alessandria (10 novembre), Belluno (11 novembre), Bologna (4 ottobre).
+
 ## 0.3.1
 
 ### Patch Changes
