@@ -57,7 +57,8 @@
     "check": "npm run typecheck && npm test && npm run build",
     "changeset": "changeset",
     "release": "npm run build && changeset publish",
-    "dati:bozza": "node scripts/bozza-wikidata.mjs"
+    "dati:bozza": "node scripts/bozza-wikidata.mjs",
+    "dati:capoluoghi": "node scripts/capoluoghi.mjs"
   },
   "publishConfig": {
     "access": "public"
