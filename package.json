@@ -59,8 +59,7 @@
     "release": "npm run build && changeset publish"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
