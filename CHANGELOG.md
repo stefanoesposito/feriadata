@@ -1,5 +1,11 @@
 # festivo
 
+## 0.1.1
+
+### Patch Changes
+
+- 4d1e186: README: badge di versione npm, CI e licenza. Prima release pubblicata da GitHub Actions con trusted publishing.
+
 ## 0.1.0
 
 ### Minor Changes
