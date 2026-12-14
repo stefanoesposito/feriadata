@@ -1,5 +1,11 @@
 # festivo
 
+## 0.1.2
+
+### Patch Changes
+
+- 154220a: Patrono di Napoli (San Gennaro, 19 settembre) verificato con fonte ufficiale del Comune.
+
 ## 0.1.1
 
 ### Patch Changes
