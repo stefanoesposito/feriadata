@@ -60,3 +60,10 @@ describe('patroni con data mobile', () => {
     expect(elenco.filter((f) => f.tipo === 'patrono').map((f) => f.data)).toEqual(['2027-05-17'])
   })
 })
+
+describe('dati: Bolzano', () => {
+  it('Lunedì di Pentecoste 2026 è il 25 maggio', async () => {
+    const { festivita } = await import('../src/index');
+    expect(festivita(2026, { comune: '021008' }).some((f) => f.data === '2026-05-25')).toBe(true);
+  });
+});

@@ -361,6 +361,23 @@
     }
   },
   {
+    "istat": "021008",
+    "comune": "Bolzano",
+    "provincia": "BZ",
+    "patroni": [
+      {
+        "nome": "Lunedì di Pentecoste",
+        "tipo": "pasqua",
+        "giorni": 50
+      }
+    ],
+    "fonte": {
+      "ente": "Agenzia delle Entrate, Direzione provinciale di Bolzano",
+      "url": "https://agenziaentrate.gov.it/portale/documents/20143/3287733/20210524+chiusura+pentecoste.pdf/bf25886f-a472-22ce-d6c6-375eee058cf4",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "022205",
     "comune": "Trento",
     "provincia": "TN",
@@ -1313,6 +1330,24 @@
     "fonte": {
       "ente": "Camera di commercio del Molise",
       "url": "https://www.molise.camcom.gov.it/print/pdf/node/2374",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "072006",
+    "comune": "Bari",
+    "provincia": "BA",
+    "patroni": [
+      {
+        "nome": "San Nicola",
+        "tipo": "fissa",
+        "mese": 5,
+        "giorno": 8
+      }
+    ],
+    "fonte": {
+      "ente": "Università degli Studi di Bari Aldo Moro",
+      "url": "https://www.dm.uniba.it/it/risorse/bacheca-notizie/chiusure-uniba-2026",
       "verificatoIl": "2026-12-14"
     }
   },
