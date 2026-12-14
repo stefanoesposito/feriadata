@@ -8,8 +8,8 @@
         "data": "06-24"
       }
     ],
-    "stato": "da-verificare",
-    "fonte": null
+    "stato": "verificato",
+    "fonte": "https://www.comune.torino.it/schede-informative/festa-san-giovanni"
   },
   {
     "istat": "015146",
@@ -20,8 +20,8 @@
         "data": "12-07"
       }
     ],
-    "stato": "da-verificare",
-    "fonte": null
+    "stato": "verificato",
+    "fonte": "https://www2.comune.milano.it/web/lingue/segreteria/calendario-scolastico"
   },
   {
     "istat": "058091",
@@ -32,8 +32,8 @@
         "data": "06-29"
       }
     ],
-    "stato": "da-verificare",
-    "fonte": null
+    "stato": "verificato",
+    "fonte": "https://www.comune.roma.it/web/it/evento/sabato-29-cammino-quo-vadis.page"
   },
   {
     "istat": "063049",
