@@ -1,5 +1,7 @@
 # festivo
 
+[![npm](https://img.shields.io/npm/v/festivo)](https://www.npmjs.com/package/festivo) [![CI](https://github.com/stefanoesposito/festivo/actions/workflows/ci.yml/badge.svg)](https://github.com/stefanoesposito/festivo/actions/workflows/ci.yml) [![licenza](https://img.shields.io/npm/l/festivo)](LICENSE)
+
 Calendario lavorativo italiano per JavaScript e TypeScript: festività nazionali sempre aggiornate, santi patroni per comune, giorni lavorativi e scadenze.
 
 - **Aggiornata alle regole in vigore**, incluso San Francesco d'Assisi (4 ottobre), festa nazionale dal 2026.
