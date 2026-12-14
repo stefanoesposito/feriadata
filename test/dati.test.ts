@@ -68,3 +68,12 @@ describe('lo schema blocca i dati sbagliati', () => {
     expect(valida([JSON.parse(JSON.stringify(voce))])).toBe(false)
   })
 })
+
+describe('date annuali nel dataset', () => {
+  it('ogni data documentata esiste davvero nel suo anno', () => {
+    for (const v of dati) for (const p of v.patroni)
+      if (p.tipo === 'annuale')
+        for (const d of p.date as Array<{ anno: number }>)
+          expect(() => risolviData(p as never, d.anno), `${v.comune} ${d.anno}`).not.toThrow()
+  })
+})

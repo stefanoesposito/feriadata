@@ -40,7 +40,8 @@ Grazie! Il contributo più prezioso è aggiungere o correggere il **santo patron
 - Il giorno è quello della festa civile nel comune, che non sempre coincide con la festa liturgica del santo. Può essere:
   - fisso: `{ "tipo": "fissa", "mese": 9, "giorno": 19 }`;
   - un giorno della settimana in un mese: `{ "tipo": "giorno-settimana", "mese": 5, "giornoSettimana": "martedì", "ordinale": 1 }` (primo martedì di maggio; `"ordinale": -1` = ultimo). Con `"scostamento": 1` si sposta di un giorno: domenica + 1 = "il lunedì dopo la prima domenica";
-  - legato alla Pasqua: `{ "tipo": "pasqua", "giorni": 50 }` (Lunedì di Pentecoste).
+  - legato alla Pasqua: `{ "tipo": "pasqua", "giorni": 50 }` (Lunedì di Pentecoste);
+  - **annuale**, quando la data cambia ogni anno senza una regola certa: `{ "tipo": "annuale", "date": [{ "anno": 2026, "mese": 9, "giorno": 7, "fonte": { … } }] }`. Ogni anno ha la sua data e, se serve, la sua fonte. Negli anni non elencati la festa non viene calcolata: meglio un buco che una data inventata. Quando due anni confermano una regola, passa al tipo che la descrive.
 - Più patroni festeggiati in giorni diversi vanno in più voci dell'array `patroni`.
 - I test controllano lo schema, l'ordine dei codici ISTAT e che ogni data esista davvero: se `npm test` passa, il formato è giusto.
 

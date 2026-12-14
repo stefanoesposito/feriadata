@@ -40,7 +40,25 @@ export interface DataPasqua {
   giorni: number
 }
 
-export type RegolaData = DataFissa | DataGiornoSettimana | DataPasqua
+/** Una data documentata per un anno preciso, con la sua fonte facoltativa. */
+export interface DataDocumentata {
+  anno: number
+  mese: number
+  giorno: number
+  fonte?: { ente: string; url: string; verificatoIl: string }
+}
+
+/**
+ * Festa senza una regola nota: solo le date documentate anno per anno.
+ * Negli anni non elencati la festa **non** viene calcolata (niente supposizioni).
+ * `{ tipo: 'annuale', date: [{ anno: 2026, mese: 9, giorno: 7 }] }`
+ */
+export interface DataAnnuale {
+  tipo: 'annuale'
+  date: readonly DataDocumentata[]
+}
+
+export type RegolaData = DataFissa | DataGiornoSettimana | DataPasqua | DataAnnuale
 
 /**
  * Data di una festa. Oltre alle regole, per comodità in `patronoOverride`
@@ -54,6 +72,11 @@ function senzaAccenti(s: string): string {
 
 function controllaMese(mese: number): void {
   if (!Number.isInteger(mese) || mese < 1 || mese > 12) throw new RangeError(`festivo: mese non valido (${mese})`)
+}
+
+/** Se la regola è annuale, la data documentata per quell'anno (con la sua fonte). */
+export function dataDocumentata(data: DataFesta, anno: number): DataDocumentata | undefined {
+  return typeof data === 'object' && data.tipo === 'annuale' ? data.date.find((x) => x.anno === anno) : undefined
 }
 
 /**
@@ -93,6 +116,12 @@ export function risolviData(data: DataFesta, anno: number): Giorno | undefined {
         base = g.mese === mese ? g : undefined
       }
       return base && aggiungiGiorni(base, scostamento)
+    }
+
+    case 'annuale': {
+      const d = data.date.find((x) => x.anno === anno)
+      if (!d) return undefined
+      return risolviData({ tipo: 'fissa', mese: d.mese, giorno: d.giorno }, anno)
     }
 
     default:

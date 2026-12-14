@@ -9,7 +9,7 @@ import {
 } from './data.js'
 import { ANNO_MINIMO, FESTIVITA_NAZIONALI, inVigore } from './nazionali.js'
 import { normalizzaIstat, patroniDi } from './patroni.js'
-import { risolviData, type DataFesta } from './regole.js'
+import { dataDocumentata, risolviData, type DataFesta } from './regole.js'
 
 export interface Opzioni {
   /**
@@ -99,7 +99,7 @@ function festivitaPatrono(anno: number, opzioni: Opzioni): FestivitaBase[] {
       nome: `${p.nome} (patrono di ${voce.comune})`,
       tipo: 'patrono',
     }
-    f.fonte = voce.fonte.url
+    f.fonte = dataDocumentata(p, anno)?.fonte?.url ?? voce.fonte.url
     return [f]
   })
 }

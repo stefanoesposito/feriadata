@@ -67,3 +67,23 @@ describe('dati: Bolzano', () => {
     expect(festivita(2026, { comune: '021008' }).some((f) => f.data === '2026-05-25')).toBe(true);
   });
 });
+
+describe('tipo annuale', () => {
+  const regola = {
+    tipo: 'annuale' as const,
+    date: [
+      { anno: 2025, mese: 9, giorno: 8 },
+      { anno: 2026, mese: 9, giorno: 7, fonte: { ente: 'Comune', url: 'https://esempio.it/2026', verificatoIl: '2026-12-14' } },
+    ],
+  }
+  it('usa solo le date documentate', async () => {
+    const { risolviData } = await import('../src/regole')
+    expect(risolviData(regola, 2026)).toEqual({ anno: 2026, mese: 9, giorno: 7 })
+    expect(risolviData(regola, 2027)).toBeUndefined()
+  })
+  it('funziona anche in patronoOverride', async () => {
+    const { festivita } = await import('../src/index')
+    expect(festivita(2025, { comune: '074001', patronoOverride: [regola] }).some((f) => f.data === '2025-09-08')).toBe(true)
+    expect(festivita(2027, { comune: '074001', patronoOverride: [regola] }).some((f) => f.tipo === 'patrono')).toBe(false)
+  })
+})
