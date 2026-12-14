@@ -1,23 +1,5 @@
 [
   {
-    "istat": "028060",
-    "comune": "Padova",
-    "provincia": "PD",
-    "patroni": [
-      {
-        "nome": "Sant'Antonio di Padova",
-        "tipo": "fissa",
-        "mese": 6,
-        "giorno": 13
-      }
-    ],
-    "fonte": {
-      "ente": "Comune di Padova",
-      "url": "https://www.comune.padova.it/servizi/anagrafe-e-stato-civile/richiedere-unione-civile",
-      "verificatoIl": null
-    }
-  },
-  {
     "istat": "031007",
     "comune": "Gorizia",
     "provincia": "GO",
@@ -32,42 +14,6 @@
     "fonte": {
       "ente": "Comune di Gorizia",
       "url": "https://www.comune.gorizia.it/it/novita-265178/comunicati-265180/tariffe-parcheggi-zone-blu-317330",
-      "verificatoIl": null
-    }
-  },
-  {
-    "istat": "048017",
-    "comune": "Firenze",
-    "provincia": "FI",
-    "patroni": [
-      {
-        "nome": "San Giovanni Battista",
-        "tipo": "fissa",
-        "mese": 6,
-        "giorno": 24
-      }
-    ],
-    "fonte": {
-      "ente": "Comune di Firenze",
-      "url": "https://cultura.comune.fi.it/dalle-redazioni/chiusura-biblioteche-comunali-fiorentine",
-      "verificatoIl": null
-    }
-  },
-  {
-    "istat": "102047",
-    "comune": "Vibo Valentia",
-    "provincia": "VV",
-    "patroni": [
-      {
-        "nome": "San Leoluca",
-        "tipo": "fissa",
-        "mese": 3,
-        "giorno": 1
-      }
-    ],
-    "fonte": {
-      "ente": "INAIL",
-      "url": "https://www.inail.it/portale/it/inail-comunica/avvisi/avviso.2024.02.dr-calabria-chiusura-uffici-sede-vibo-valentia-per-la-festivita-del-santo-patrono.html",
       "verificatoIl": null
     }
   }

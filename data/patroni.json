@@ -487,6 +487,24 @@
     }
   },
   {
+    "istat": "028060",
+    "comune": "Padova",
+    "provincia": "PD",
+    "patroni": [
+      {
+        "nome": "Sant'Antonio di Padova",
+        "tipo": "fissa",
+        "mese": 6,
+        "giorno": 13
+      }
+    ],
+    "fonte": {
+      "ente": "Università degli Studi di Padova",
+      "url": "https://www.unipd.it/node/100517",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "029041",
     "comune": "Rovigo",
     "provincia": "RO",
@@ -861,6 +879,24 @@
     "fonte": {
       "ente": "Comune di Pistoia",
       "url": "https://www.comune.pistoia.it/it/eventi/festeggiamenti-jacopei-2026",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "048017",
+    "comune": "Firenze",
+    "provincia": "FI",
+    "patroni": [
+      {
+        "nome": "San Giovanni Battista",
+        "tipo": "fissa",
+        "mese": 6,
+        "giorno": 24
+      }
+    ],
+    "fonte": {
+      "ente": "Camera di commercio di Firenze",
+      "url": "https://www.fi.camcom.gov.it/print/9307",
       "verificatoIl": "2026-12-14"
     }
   },
@@ -1781,6 +1817,24 @@
     "fonte": {
       "ente": "Ufficio scolastico regionale",
       "url": "https://www.istruzione.calabria.it/crotone/chiusura-festivita-santo-patrono-2/",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "102047",
+    "comune": "Vibo Valentia",
+    "provincia": "VV",
+    "patroni": [
+      {
+        "nome": "San Leoluca",
+        "tipo": "fissa",
+        "mese": 3,
+        "giorno": 1
+      }
+    ],
+    "fonte": {
+      "ente": "Museo archeologico nazionale Vito Capialbi (Ministero della Cultura)",
+      "url": "https://cultura.gov.it/evento/10-marzo-2021-museo-archeologico-nazionale-vito-capialbi-chiusura-per-festivita-santo-patrono",
       "verificatoIl": "2026-12-14"
     }
   },
