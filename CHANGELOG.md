@@ -1,5 +1,11 @@
 # festivo
 
+## 0.1.4
+
+### Patch Changes
+
+- aa5a68a: Patroni verificati con fonti dei Comuni: Agrigento (25 febbraio), Aosta (7 settembre), Arezzo (7 agosto), Avellino (14 febbraio).
+
 ## 0.1.3
 
 ### Patch Changes
