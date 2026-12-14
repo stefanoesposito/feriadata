@@ -1,5 +1,11 @@
 # festivo
 
+## 0.5.3
+
+### Patch Changes
+
+- 1ec0cf7: Trani: San Nicola il Pellegrino, lunedì 3 agosto 2026 (data annuale, Comune di Trani).
+
 ## 0.5.2
 
 ### Patch Changes
