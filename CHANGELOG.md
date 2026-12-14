@@ -1,5 +1,13 @@
 # festivo
 
+## 0.4.3
+
+### Patch Changes
+
+- ce2eb3a: Patroni verificati: Verona, Venezia, Ravenna, Pesaro, Massa, Lucca e Melito di Napoli.
+- 185a17b: Patroni verificati: Padova (13 giugno), Firenze (24 giugno), Vibo Valentia (1 marzo).
+- e8485aa: 58 patroni verificati
+
 ## 0.4.2
 
 ### Patch Changes
