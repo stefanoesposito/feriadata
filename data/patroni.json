@@ -73,6 +73,42 @@
     }
   },
   {
+    "istat": "009056",
+    "comune": "Savona",
+    "provincia": "SV",
+    "patroni": [
+      {
+        "nome": "Nostra Signora della Misericordia",
+        "tipo": "fissa",
+        "mese": 3,
+        "giorno": 18
+      }
+    ],
+    "fonte": {
+      "ente": "Camera di commercio Riviere di Liguria",
+      "url": "https://www.rivlig.camcom.gov.it/print/pdf/node/3648",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "011015",
+    "comune": "La Spezia",
+    "provincia": "SP",
+    "patroni": [
+      {
+        "nome": "San Giuseppe",
+        "tipo": "fissa",
+        "mese": 3,
+        "giorno": 19
+      }
+    ],
+    "fonte": {
+      "ente": "Camera di commercio Riviere di Liguria",
+      "url": "https://www.rivlig.camcom.gov.it/print/pdf/node/5481",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "015146",
     "comune": "Milano",
     "provincia": "MI",
@@ -145,6 +181,24 @@
     }
   },
   {
+    "istat": "026086",
+    "comune": "Treviso",
+    "provincia": "TV",
+    "patroni": [
+      {
+        "nome": "San Liberale",
+        "tipo": "fissa",
+        "mese": 4,
+        "giorno": 27
+      }
+    ],
+    "fonte": {
+      "ente": "Ufficio scolastico regionale per il Veneto, ambito di Treviso",
+      "url": "https://treviso.istruzioneveneto.gov.it/avviso-per-il-pubblico-33",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "037006",
     "comune": "Bologna",
     "provincia": "BO",
@@ -199,6 +253,24 @@
     }
   },
   {
+    "istat": "061022",
+    "comune": "Caserta",
+    "provincia": "CE",
+    "patroni": [
+      {
+        "nome": "San Sebastiano",
+        "tipo": "fissa",
+        "mese": 1,
+        "giorno": 20
+      }
+    ],
+    "fonte": {
+      "ente": "Università della Campania Luigi Vanvitelli, Dipartimento di Matematica e Fisica",
+      "url": "https://www.matematicaefisica.unicampania.it/dipartimento/avvisi/520-chiusura-per-festivita-del-santo-patrono-di-caserta",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "063049",
     "comune": "Napoli",
     "provincia": "NA",
@@ -231,6 +303,60 @@
     "fonte": {
       "ente": "Comune di Avellino",
       "url": "https://www.comune.avellino.it/pdf/ufficiostampa/comunicati/cs_2621_20250213.pdf",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "070006",
+    "comune": "Campobasso",
+    "provincia": "CB",
+    "patroni": [
+      {
+        "nome": "San Giorgio",
+        "tipo": "fissa",
+        "mese": 4,
+        "giorno": 23
+      }
+    ],
+    "fonte": {
+      "ente": "Camera di commercio del Molise",
+      "url": "https://www.molise.camcom.gov.it/print/pdf/node/2374",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "078045",
+    "comune": "Cosenza",
+    "provincia": "CS",
+    "patroni": [
+      {
+        "nome": "Madonna del Pilerio",
+        "tipo": "fissa",
+        "mese": 2,
+        "giorno": 12
+      }
+    ],
+    "fonte": {
+      "ente": "Archivio di Stato di Cosenza (Ministero della Cultura)",
+      "url": "https://archiviodistatocosenza.cultura.gov.it/en/chi-siamo/translate-to-english-orari-ed-accesso",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "080063",
+    "comune": "Reggio di Calabria",
+    "provincia": "RC",
+    "patroni": [
+      {
+        "nome": "San Giorgio",
+        "tipo": "fissa",
+        "mese": 4,
+        "giorno": 23
+      }
+    ],
+    "fonte": {
+      "ente": "Camera di commercio di Reggio Calabria",
+      "url": "https://rc.camcom.gov.it/PDF/Chiusura-uffici-camerali-nella-giornata-di-martedi-23-aprile-2024_2899.htm",
       "verificatoIl": "2026-12-14"
     }
   },
@@ -289,6 +415,24 @@
     }
   },
   {
+    "istat": "085004",
+    "comune": "Caltanissetta",
+    "provincia": "CL",
+    "patroni": [
+      {
+        "nome": "San Michele Arcangelo",
+        "tipo": "fissa",
+        "mese": 9,
+        "giorno": 29
+      }
+    ],
+    "fonte": {
+      "ente": "Genio Civile di Caltanissetta (Regione Siciliana)",
+      "url": "https://regione.sicilia.it/la-regione-informa/avviso-chiusura-temporanea-ufficio-regionale-genio-civile-servizio-caltanissetta-festivita-santo-patrono-29092026",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "087015",
     "comune": "Catania",
     "provincia": "CT",
@@ -303,6 +447,42 @@
     "fonte": {
       "ente": "Autorità di Bacino del Distretto Idrografico della Sicilia (Regione Siciliana)",
       "url": "https://www.regione.sicilia.it/la-regione-informa/chiusura-sede-catania-festivita-sant-agata-5-febbraio-2026",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "092009",
+    "comune": "Cagliari",
+    "provincia": "CA",
+    "patroni": [
+      {
+        "nome": "San Saturnino",
+        "tipo": "fissa",
+        "mese": 10,
+        "giorno": 30
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Cagliari",
+      "url": "https://www.comune.cagliari.it/portale/resources/cms/documents/48_2025_signed.pdf",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "094023",
+    "comune": "Isernia",
+    "provincia": "IS",
+    "patroni": [
+      {
+        "nome": "San Pietro Celestino",
+        "tipo": "fissa",
+        "mese": 5,
+        "giorno": 19
+      }
+    ],
+    "fonte": {
+      "ente": "Camera di commercio del Molise",
+      "url": "https://www.molise.camcom.gov.it/print/pdf/node/2676",
       "verificatoIl": "2026-12-14"
     }
   },
