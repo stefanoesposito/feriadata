@@ -18,7 +18,12 @@ export function paroleChiave(nome) {
 export function controlla(testo, patrono) {
   const t = pulisci(testo);
   const nome = paroleChiave(patrono.nome).some((w) => t.includes(w)) || /\bpatron[oaie]\b|festa patronale|festivita patronale/.test(t);
+  const cerca = (g, m) => {
+    const mm = String(m).padStart(2, '0'), gg = String(g).padStart(2, '0');
+    return new RegExp(`\\b0?${g}(?:°|º)?\\s+${MESI[m - 1]}\\b|\\b0?${g}[./-]${mm}\\b|\\b${gg}[./-]0?${m}\\b`).test(t);
+  };
   let data = true;
+  if (patrono.tipo === 'annuale') return { nome, data: patrono.date.every((d) => cerca(d.giorno, d.mese)) };
   if (patrono.tipo === 'fissa') {
     const g = patrono.giorno, m = patrono.mese, mm = String(m).padStart(2, '0'), gg = String(g).padStart(2, '0');
     const re = new RegExp(`\\b0?${g}(?:°|º)?\\s+${MESI[m - 1]}\\b|\\b0?${g}[./-]${mm}\\b|\\b${gg}[./-]0?${m}\\b`);
@@ -46,7 +51,12 @@ async function main() {
       const prove = v.patroni.map((p) => controlla(testo, p));
       const passa = prove.every((p) => p.nome && p.data);
       esito = passa ? '✅' : `❌ ${prove.map((p) => `nome ${p.nome ? 'sì' : 'no'}, data ${p.data ? 'sì' : 'no'}`).join('; ')}`;
-      if (passa) ok.push({ ...v, fonte: { ...v.fonte, verificatoIl: oggi } }); else resto.push(v);
+      if (passa) {
+        const patroni = v.patroni.map((p) => p.tipo === 'annuale'
+          ? { ...p, date: p.date.map((d) => ({ ...d, fonte: { ...v.fonte, verificatoIl: oggi } })) }
+          : p);
+        ok.push({ ...v, patroni, fonte: { ...v.fonte, verificatoIl: oggi } });
+      } else resto.push(v);
     } catch (e) {
       esito = `⚠️ ${e.message}`;
       resto.push(v);

@@ -16,5 +16,97 @@
       "url": "https://www.comune.gorizia.it/it/novita-265178/comunicati-265180/tariffe-parcheggi-zone-blu-317330",
       "verificatoIl": null
     }
+  },
+  {
+    "istat": "071024",
+    "comune": "Foggia",
+    "provincia": "FG",
+    "patroni": [
+      {
+        "nome": "Madonna dei Sette Veli",
+        "tipo": "annuale",
+        "date": [
+          {
+            "anno": 2026,
+            "mese": 3,
+            "giorno": 21
+          }
+        ]
+      }
+    ],
+    "fonte": {
+      "ente": "Provincia di Foggia – ordinanza sindacale",
+      "url": "https://www.provincia.foggia.it/it/news/151742/ordinanza-sindacale-n-5-del-09-02-2026-festivita-patronale-della-solennita-dellapparizione-della-beata-vergine-maria-delliconavetere",
+      "verificatoIl": null
+    }
+  },
+  {
+    "istat": "074001",
+    "comune": "Brindisi",
+    "provincia": "BR",
+    "patroni": [
+      {
+        "nome": "Santi Teodoro e Lorenzo",
+        "tipo": "annuale",
+        "date": [
+          {
+            "anno": 2026,
+            "mese": 9,
+            "giorno": 7
+          }
+        ]
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Brindisi",
+      "url": "https://www.comune.brindisi.it/novita/solennita-santi-patroni-chiusura-uffici-pubblici/",
+      "verificatoIl": null
+    }
+  },
+  {
+    "istat": "110001",
+    "comune": "Andria",
+    "provincia": "BT",
+    "patroni": [
+      {
+        "nome": "Madonna dei Miracoli e San Riccardo",
+        "tipo": "annuale",
+        "date": [
+          {
+            "anno": 2026,
+            "mese": 9,
+            "giorno": 21
+          }
+        ]
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Andria",
+      "url": "https://www.comune.andria.bt.it/it/news/145030/festa-patronale-lunedi-21-settembre-uffici-comunali-chiusi",
+      "verificatoIl": null
+    }
+  },
+  {
+    "istat": "110002",
+    "comune": "Barletta",
+    "provincia": "BT",
+    "patroni": [
+      {
+        "nome": "Madonna dello Sterpeto e San Ruggero",
+        "tipo": "annuale",
+        "date": [
+          {
+            "anno": 2026,
+            "mese": 7,
+            "giorno": 13
+          }
+        ]
+      }
+    ],
+    "fonte": {
+      "ente": "Prefettura di Barletta-Andria-Trani",
+      "url": "https://prefettura.interno.gov.it/it/prefetture/barletta-andria-trani/comunicazioni/chiusura-uffici-festivita-patronali",
+      "verificatoIl": null
+    }
   }
 ]

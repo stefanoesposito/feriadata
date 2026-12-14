@@ -20,3 +20,11 @@ describe('verifica-fonti: avvisi generici', () => {
     expect(controlla('Sede chiusa il 1° agosto per la festività del Santo Patrono', p)).toEqual({ nome: true, data: true });
   });
 });
+
+describe('verifica-fonti: tipo annuale', () => {
+  it('cerca la data documentata', () => {
+    const p = { nome: 'Santi Teodoro e Lorenzo', tipo: 'annuale', date: [{ anno: 2026, mese: 9, giorno: 7 }] };
+    expect(controlla('Lunedì 7 settembre uffici chiusi per i Santi Patroni', p)).toEqual({ nome: true, data: true });
+    expect(controlla('Lunedì 8 settembre uffici chiusi per i Santi Patroni', p)).toEqual({ nome: true, data: false });
+  });
+});
