@@ -1,23 +1,30 @@
 import datiPatroni from '../data/patroni.json'
-import type { DataFesta } from './regole.js'
+import type { RegolaData } from './regole.js'
 
-/** Affidabilità di un dato sui patroni. */
-export type StatoDato = 'verificato' | 'da-verificare'
+/** Un santo patrono e il giorno della sua festa civile nel comune. */
+export type Patrono = { nome: string } & RegolaData
 
-export interface Patrono {
-  nome: string
-  /** Giorno della festa: data fissa `MM-DD` oppure regola per le date mobili. */
-  data: DataFesta
+/** Da dove viene il dato e quando è stato controllato. */
+export interface Fonte {
+  /** Ente che pubblica la fonte (es. "Comune di Napoli", "Camera di commercio di Bologna"). */
+  ente: string
+  url: string
+  /** Data dell'ultima verifica, `YYYY-MM-DD`. */
+  verificatoIl: string
 }
 
+/**
+ * I patroni di un comune. Nel dataset entrano solo dati verificati
+ * su una fonte ufficiale (vedi CONTRIBUTING.md).
+ */
 export interface VocePatroni {
   /** Codice ISTAT del comune (6 cifre). */
   istat: string
   comune: string
+  /** Sigla della provincia (es. "NA"). */
+  provincia: string
   patroni: Patrono[]
-  stato: StatoDato
-  /** Link alla fonte (statuto, delibera, sito del comune). `null` se manca. */
-  fonte: string | null
+  fonte: Fonte
 }
 
 const PATRONI: ReadonlyMap<string, VocePatroni> = new Map(
@@ -25,14 +32,14 @@ const PATRONI: ReadonlyMap<string, VocePatroni> = new Map(
 )
 
 /**
- * Restituisce i patroni di un comune, con lo stato del dato e la fonte,
+ * Restituisce i patroni di un comune con la fonte,
  * oppure `undefined` se il comune non è ancora nel dataset.
  */
 export function patroniDi(istat: string): VocePatroni | undefined {
   return PATRONI.get(normalizzaIstat(istat))
 }
 
-/** Tutte le voci del dataset (utile per statistiche di copertura). */
+/** Tutte le voci del dataset (utile per elenchi e statistiche di copertura). */
 export function elencoPatroni(): readonly VocePatroni[] {
   return [...PATRONI.values()]
 }

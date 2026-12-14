@@ -8,7 +8,7 @@ import {
   type Giorno,
 } from './data.js'
 import { ANNO_MINIMO, FESTIVITA_NAZIONALI, inVigore } from './nazionali.js'
-import { normalizzaIstat, patroniDi, type StatoDato } from './patroni.js'
+import { normalizzaIstat, patroniDi } from './patroni.js'
 import { risolviData, type DataFesta } from './regole.js'
 
 export interface Opzioni {
@@ -18,8 +18,8 @@ export interface Opzioni {
    */
   comune?: string
   /**
-   * Con `true` vengono usati solo i patroni con stato `verificato`: se il dato del comune
-   * manca o è da verificare, la funzione lancia un errore invece di tirare a indovinare.
+   * Con `true`, se il comune indicato non è nel dataset dei patroni la funzione lancia un errore
+   * invece di ignorare il patrono. Utile quando il patrono è indispensabile (es. buste paga).
    */
   strict?: boolean
   /** Il sabato conta come giorno lavorativo. Default: `false`. */
@@ -53,8 +53,6 @@ export interface Festivita {
    * cioè se toglie davvero un giorno di lavoro.
    */
   infrasettimanale: boolean
-  /** Solo per i patroni: affidabilità del dato. */
-  stato?: StatoDato
   /** Riferimento normativo o link alla fonte, se disponibile. */
   fonte?: string
 }
@@ -81,28 +79,27 @@ function festivitaPatrono(anno: number, opzioni: Opzioni): FestivitaBase[] {
   if (opzioni.patronoOverride) {
     return opzioni.patronoOverride.flatMap((d) => {
       const g = risolviData(d, anno)
-      return g ? [{ data: iso(g), nome: 'Santo patrono (impostato dall’utente)', tipo: 'patrono' as const, stato: 'verificato' as const }] : []
+      return g ? [{ data: iso(g), nome: 'Santo patrono (impostato dall’utente)', tipo: 'patrono' as const }] : []
     })
   }
 
   const voce = patroniDi(istat)
-  if (opzioni.strict && (!voce || voce.stato !== 'verificato')) {
+  if (opzioni.strict && !voce) {
     throw new Error(
-      `festivo: patrono del comune ${istat} ${voce ? 'non ancora verificato' : 'non presente nel dataset'}. ` +
+      `festivo: patrono del comune ${istat} non presente nel dataset. ` +
         'Usa `patronoOverride` oppure contribuisci al dataset.',
     )
   }
   if (!voce) return []
   return voce.patroni.flatMap((p) => {
-    const g = risolviData(p.data, anno)
+    const g = risolviData(p, anno)
     if (!g) return []
     const f: FestivitaBase = {
       data: iso(g),
       nome: `${p.nome} (patrono di ${voce.comune})`,
       tipo: 'patrono',
-      stato: voce.stato,
     }
-    if (voce.fonte) f.fonte = voce.fonte
+    f.fonte = voce.fonte.url
     return [f]
   })
 }

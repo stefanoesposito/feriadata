@@ -5,7 +5,7 @@
  *
  * - L'elenco dei capoluoghi viene dal file ufficiale ISTAT dei comuni.
  * - Per ogni capoluogo mostra la bozza di Wikidata (data/bozza-wikidata.json)
- *   e lo stato attuale in data/patroni.json.
+ *   e se è già presente (cioè verificato) in data/patroni.json.
  *
  * Uso: npm run dati:capoluoghi   (prima lancia npm run dati:bozza)
  */
@@ -93,12 +93,12 @@ async function main() {
   const righe = capoluoghi.map(({ istat, comune }) => {
     const p = patroni.get(istat)
     const b = bozza.get(istat)
-    const fatto = p?.stato === 'verificato'
+    const fatto = p !== undefined
     const santi = b?.patroni.map((s) => s.nome).join(', ') ?? '—'
     const date = b?.patroni.map((s) => s.data ?? (s.dateCandidate.join(' / ') || '?')).join(', ') ?? '—'
     return `| ${fatto ? '[x]' : '[ ]'} | ${comune} | ${istat} | ${santi} | ${date} |`
   })
-  const verificati = capoluoghi.filter(({ istat }) => patroni.get(istat)?.stato === 'verificato').length
+  const verificati = capoluoghi.filter(({ istat }) => patroni.has(istat)).length
 
   const md = [
     '# Capoluoghi da verificare',

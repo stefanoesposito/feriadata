@@ -6,7 +6,7 @@ Calendario lavorativo italiano per JavaScript e TypeScript: festività nazionali
 
 - **Aggiornata alle regole in vigore**, incluso San Francesco d'Assisi (4 ottobre), festa nazionale dal 2026.
 - **Corretta anche sugli anni passati:** ogni festività ha il proprio periodo di validità.
-- **Patroni per comune** tramite codice ISTAT, con lo stato di verifica di ogni dato.
+- **Patroni per comune** tramite codice ISTAT, ognuno con la sua fonte ufficiale e la data di verifica.
 - **Zero dipendenze**, TypeScript, ESM e CommonJS, funziona in Node e nel browser.
 
 > _English summary: Italian public holidays (always up to date), patron saints per municipality (by ISTAT code), business-day counting and deadline shifting. Zero dependencies._
@@ -59,26 +59,36 @@ Le date si passano come stringhe `YYYY-MM-DD` oppure come oggetti `Date` (letti 
 | Opzione | Descrizione |
 | --- | --- |
 | `comune` | Codice ISTAT del comune: aggiunge la festa del santo patrono. |
-| `strict` | Usa solo patroni verificati; se il dato manca o è da verificare lancia un errore. |
-| `patronoOverride` | Date del patrono da usare al posto del dataset: fisse (`['09-19']`) o regole (`[{ mese: 5, giornoSettimana: 'martedì', ordinale: 1 }]`). |
+| `strict` | Se il comune indicato non è nel dataset dei patroni, lancia un errore invece di ignorarlo. |
+| `patronoOverride` | Date del patrono da usare al posto del dataset: fisse (`['09-19']`) o regole (`[{ tipo: 'giorno-settimana', mese: 5, giornoSettimana: 'martedì', ordinale: 1 }]`). |
 | `sabatoLavorativo` | Il sabato conta come lavorativo. |
 | `chiusure` | Giorni di chiusura aggiuntivi (`['2027-12-24']`). |
 
 ## Patroni
 
-La festa del patrono vale solo nel territorio del comune, e non esiste un elenco ufficiale unico. Il dataset in [`data/patroni.json`](data/patroni.json) è costruito dalla community e ogni voce dichiara il proprio stato:
+La festa del patrono vale solo nel territorio del comune, e non esiste un elenco ufficiale unico. Il dataset in [`data/patroni.json`](data/patroni.json) è costruito dalla community e contiene **solo dati verificati**: ogni comune indica la fonte (un atto o una pagina ufficiale del comune o di un ente pubblico della città), l'ente che la pubblica e la data della verifica.
 
-- `verificato`: confermato da una fonte primaria (statuto comunale, delibera, sito del comune), indicata nel campo `fonte`;
-- `da-verificare`: dato plausibile ma non ancora confermato.
+```ts
+import { patroniDi } from 'festivo'
 
-Per ora il dataset è all'inizio. Il primo obiettivo sono tutti i capoluoghi di provincia verificati. **Il tuo comune manca o è sbagliato?** Leggi [CONTRIBUTING.md](CONTRIBUTING.md): basta una pull request con la fonte.
+patroniDi('063049')
+// {
+//   istat: '063049', comune: 'Napoli', provincia: 'NA',
+//   patroni: [{ nome: 'San Gennaro', tipo: 'fissa', mese: 9, giorno: 19 }],
+//   fonte: { ente: 'Comune di Napoli', url: 'https://…', verificatoIl: '2026-12-14' }
+// }
+```
+
+Le feste a data mobile sono supportate (es. ad Asti il primo martedì di maggio). Se un comune non è nel dataset, il patrono viene ignorato; con `strict: true` viene segnalato con un errore.
+
+**Il tuo comune manca o è sbagliato?** Leggi [CONTRIBUTING.md](CONTRIBUTING.md): basta una pull request con la fonte.
 
 ## Limiti e responsabilità
 
 `festivo` è uno strumento di supporto, non una fonte normativa.
 
 - Gli anni supportati partono dal 2000.
-- I patroni possono essere incompleti o da verificare: per buste paga, scadenze legali e fiscali verifica sempre con le fonti ufficiali o con il tuo consulente. Usa `strict: true` per escludere i dati non verificati e `patronoOverride` per impostare la data corretta per il tuo caso.
+- Il dataset dei patroni è incompleto e le fonti possono cambiare: per buste paga, scadenze legali e fiscali verifica sempre con le fonti ufficiali o con il tuo consulente. Usa `strict: true` per accorgerti dei comuni mancanti e `patronoOverride` per impostare la data corretta per il tuo caso.
 - Le regole sullo slittamento delle scadenze variano da adempimento ad adempimento: `scadenza` applica la regola generale, verifica quella specifica.
 - Casi non ancora gestiti: festività regionali particolari (es. Lunedì di Pentecoste in Alto Adige) e comuni con regole proprie. Le feste patronali a data mobile (es. "primo martedì di maggio") sono supportate.
 

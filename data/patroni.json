@@ -2,173 +2,254 @@
   {
     "istat": "001272",
     "comune": "Torino",
+    "provincia": "TO",
     "patroni": [
       {
         "nome": "San Giovanni Battista",
-        "data": "06-24"
+        "tipo": "fissa",
+        "mese": 6,
+        "giorno": 24
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://www.comune.torino.it/schede-informative/festa-san-giovanni"
+    "fonte": {
+      "ente": "Comune di Torino",
+      "url": "https://www.comune.torino.it/schede-informative/festa-san-giovanni",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "005005",
     "comune": "Asti",
+    "provincia": "AT",
     "patroni": [
       {
         "nome": "San Secondo",
-        "data": {
-          "mese": 5,
-          "giornoSettimana": "martedì",
-          "ordinale": 1
-        }
+        "tipo": "giorno-settimana",
+        "mese": 5,
+        "giornoSettimana": "martedì",
+        "ordinale": 1
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://visit.asti.it/wp-content/uploads/2023/08/brochurePalio_2023_web.pdf"
+    "fonte": {
+      "ente": "Comune di Asti",
+      "url": "https://visit.asti.it/wp-content/uploads/2023/08/brochurePalio_2023_web.pdf",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "006003",
     "comune": "Alessandria",
+    "provincia": "AL",
     "patroni": [
       {
         "nome": "San Baudolino",
-        "data": "11-10"
+        "tipo": "fissa",
+        "mese": 11,
+        "giorno": 10
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://cultura.gov.it/luogo/archivio-di-stato-di-alessandria-1"
+    "fonte": {
+      "ente": "Archivio di Stato di Alessandria (Ministero della Cultura)",
+      "url": "https://cultura.gov.it/luogo/archivio-di-stato-di-alessandria-1",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "007003",
     "comune": "Aosta",
+    "provincia": "AO",
     "patroni": [
       {
         "nome": "San Grato",
-        "data": "09-07"
+        "tipo": "fissa",
+        "mese": 9,
+        "giorno": 7
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://comune.aosta.it/en/page/61936"
+    "fonte": {
+      "ente": "Comune di Aosta",
+      "url": "https://comune.aosta.it/en/page/61936",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "015146",
     "comune": "Milano",
+    "provincia": "MI",
     "patroni": [
       {
         "nome": "Sant'Ambrogio",
-        "data": "12-07"
+        "tipo": "fissa",
+        "mese": 12,
+        "giorno": 7
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://www2.comune.milano.it/web/lingue/segreteria/calendario-scolastico"
+    "fonte": {
+      "ente": "Comune di Milano",
+      "url": "https://www2.comune.milano.it/web/lingue/segreteria/calendario-scolastico",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "016024",
     "comune": "Bergamo",
+    "provincia": "BG",
     "patroni": [
       {
         "nome": "Sant'Alessandro",
-        "data": "08-26"
+        "tipo": "fissa",
+        "mese": 8,
+        "giorno": 26
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://www.comune.bergamo.it/sites/default/files/allegatinews/1.%20Pieghevole_2019_definitivo%20WEB.pdf"
+    "fonte": {
+      "ente": "Comune di Bergamo",
+      "url": "https://www.comune.bergamo.it/sites/default/files/allegatinews/1.%20Pieghevole_2019_definitivo%20WEB.pdf",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "017029",
     "comune": "Brescia",
+    "provincia": "BS",
     "patroni": [
       {
         "nome": "Santi Faustino e Giovita",
-        "data": "02-15"
+        "tipo": "fissa",
+        "mese": 2,
+        "giorno": 15
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://comune.brescia.it/sites/default/files/2025-02/25.2.11_n.41_Ordin_SFaustino_25.pdf"
+    "fonte": {
+      "ente": "Comune di Brescia",
+      "url": "https://comune.brescia.it/sites/default/files/2025-02/25.2.11_n.41_Ordin_SFaustino_25.pdf",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "025006",
     "comune": "Belluno",
+    "provincia": "BL",
     "patroni": [
       {
         "nome": "San Martino",
-        "data": "11-11"
+        "tipo": "fissa",
+        "mese": 11,
+        "giorno": 11
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://belluno.istruzioneveneto.gov.it/wp-content/uploads/2022/11/Festa-s.-Patrono-11.11.22-signed.pdf"
+    "fonte": {
+      "ente": "Ufficio scolastico regionale per il Veneto, ambito di Belluno",
+      "url": "https://belluno.istruzioneveneto.gov.it/wp-content/uploads/2022/11/Festa-s.-Patrono-11.11.22-signed.pdf",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "037006",
     "comune": "Bologna",
+    "provincia": "BO",
     "patroni": [
       {
         "nome": "San Petronio",
-        "data": "10-04"
+        "tipo": "fissa",
+        "mese": 10,
+        "giorno": 4
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://www.bo.camcom.gov.it/it/print/4410"
+    "fonte": {
+      "ente": "Camera di commercio di Bologna",
+      "url": "https://www.bo.camcom.gov.it/it/print/4410",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "051002",
     "comune": "Arezzo",
+    "provincia": "AR",
     "patroni": [
       {
         "nome": "San Donato",
-        "data": "08-07"
+        "tipo": "fissa",
+        "mese": 8,
+        "giorno": 7
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://www.comune.arezzo.it/sites/default/files/ord_756_fiera_di_san_donato_07.08.2023_intitolazione_terrazza_del_palazzo_provinciale_a_san_donato.pdf"
+    "fonte": {
+      "ente": "Comune di Arezzo",
+      "url": "https://www.comune.arezzo.it/sites/default/files/ord_756_fiera_di_san_donato_07.08.2023_intitolazione_terrazza_del_palazzo_provinciale_a_san_donato.pdf",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "058091",
     "comune": "Roma",
+    "provincia": "RM",
     "patroni": [
       {
         "nome": "Santi Pietro e Paolo",
-        "data": "06-29"
+        "tipo": "fissa",
+        "mese": 6,
+        "giorno": 29
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://www.comune.roma.it/web/it/evento/sabato-29-cammino-quo-vadis.page"
+    "fonte": {
+      "ente": "Roma Capitale",
+      "url": "https://www.comune.roma.it/web/it/evento/sabato-29-cammino-quo-vadis.page",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "063049",
     "comune": "Napoli",
+    "provincia": "NA",
     "patroni": [
       {
         "nome": "San Gennaro",
-        "data": "09-19"
+        "tipo": "fissa",
+        "mese": 9,
+        "giorno": 19
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://www.comune.napoli.it/novita/limitazioni-vendita-bevande-festeggiamenti-san-gennaro/"
+    "fonte": {
+      "ente": "Comune di Napoli",
+      "url": "https://www.comune.napoli.it/novita/limitazioni-vendita-bevande-festeggiamenti-san-gennaro/",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "064008",
     "comune": "Avellino",
+    "provincia": "AV",
     "patroni": [
       {
         "nome": "Santi Modestino, Fiorentino e Flaviano",
-        "data": "02-14"
+        "tipo": "fissa",
+        "mese": 2,
+        "giorno": 14
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://www.comune.avellino.it/pdf/ufficiostampa/comunicati/cs_2621_20250213.pdf"
+    "fonte": {
+      "ente": "Comune di Avellino",
+      "url": "https://www.comune.avellino.it/pdf/ufficiostampa/comunicati/cs_2621_20250213.pdf",
+      "verificatoIl": "2026-12-14"
+    }
   },
   {
     "istat": "084001",
     "comune": "Agrigento",
+    "provincia": "AG",
     "patroni": [
       {
         "nome": "San Gerlando",
-        "data": "02-25"
+        "tipo": "fissa",
+        "mese": 2,
+        "giorno": 25
       }
     ],
-    "stato": "verificato",
-    "fonte": "https://comune.agrigento.it/wp-content/uploads/2024/02/GC_21_2024.pdf"
+    "fonte": {
+      "ente": "Comune di Agrigento",
+      "url": "https://comune.agrigento.it/wp-content/uploads/2024/02/GC_21_2024.pdf",
+      "verificatoIl": "2026-12-14"
+    }
   }
 ]

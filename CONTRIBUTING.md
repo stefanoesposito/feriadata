@@ -13,16 +13,20 @@ Grazie! Il contributo più prezioso è aggiungere o correggere il **santo patron
 
    Se le fonti si contraddicono sulla data, lascia il comune fuori da `patroni.json` e apri una issue.
 
-   Giornali, blog, siti turistici e siti di calendari **non** bastano per lo stato `verificato`: possono aiutarti a trovare la fonte, ma non la sostituiscono.
-3. Aggiungi o modifica la voce in [`data/patroni.json`](data/patroni.json), mantenendo l'ordine per codice ISTAT:
+   Giornali, blog, siti turistici e siti di calendari **non** bastano: possono aiutarti a trovare la fonte, ma non la sostituiscono. Nel file entrano solo dati verificati.
+3. Aggiungi o modifica la voce in [`data/patroni.json`](data/patroni.json), mantenendo l'ordine per codice ISTAT. VS Code ti suggerisce i campi e segnala gli errori grazie allo schema [`data/patroni.schema.json`](data/patroni.schema.json):
 
 ```json
 {
   "istat": "063049",
   "comune": "Napoli",
-  "patroni": [{ "nome": "San Gennaro", "data": "09-19" }],
-  "stato": "verificato",
-  "fonte": "https://link-allo-statuto-o-alla-delibera"
+  "provincia": "NA",
+  "patroni": [{ "nome": "San Gennaro", "tipo": "fissa", "mese": 9, "giorno": 19 }],
+  "fonte": {
+    "ente": "Comune di Napoli",
+    "url": "https://link-alla-fonte",
+    "verificatoIl": "2026-12-14"
+  }
 }
 ```
 
@@ -31,13 +35,14 @@ Grazie! Il contributo più prezioso è aggiungere o correggere il **santo patron
 
 ### Regole sui dati
 
-- **`verificato` solo con una fonte primaria** del comune linkata nel campo `fonte`.
+- **Solo dati verificati**, con la fonte in `fonte.url`, l'ente che la pubblica in `fonte.ente` e la data del controllo in `fonte.verificatoIl`.
 - **Non copiare da Wikipedia**: i suoi contenuti hanno una licenza (CC BY-SA) incompatibile con la licenza MIT del progetto. Wikipedia può aiutarti a trovare la fonte, ma il dato va preso dalla fonte stessa.
-- La `data` è il giorno di festa civile nel comune, che non sempre coincide con la festa liturgica del santo. Può essere:
-  - una data fissa: `"09-19"`;
-  - un giorno della settimana in un mese: `{ "mese": 5, "giornoSettimana": "martedì", "ordinale": 1 }` (primo martedì di maggio; `"ordinale": -1` = ultimo);
-  - un giorno legato alla Pasqua: `{ "pasqua": 50 }` (50 giorni dopo Pasqua, cioè il Lunedì di Pentecoste).
+- Il giorno è quello della festa civile nel comune, che non sempre coincide con la festa liturgica del santo. Può essere:
+  - fisso: `{ "tipo": "fissa", "mese": 9, "giorno": 19 }`;
+  - un giorno della settimana in un mese: `{ "tipo": "giorno-settimana", "mese": 5, "giornoSettimana": "martedì", "ordinale": 1 }` (primo martedì di maggio; `"ordinale": -1` = ultimo). Con `"scostamento": 1` si sposta di un giorno: domenica + 1 = "il lunedì dopo la prima domenica";
+  - legato alla Pasqua: `{ "tipo": "pasqua", "giorni": 50 }` (Lunedì di Pentecoste).
 - Più patroni festeggiati in giorni diversi vanno in più voci dell'array `patroni`.
+- I test controllano lo schema, l'ordine dei codici ISTAT e che ogni data esista davvero: se `npm test` passa, il formato è giusto.
 
 ## Codice
 

@@ -109,13 +109,13 @@ describe('scadenze', () => {
 })
 
 describe('patroni', () => {
-  it('restituisce i patroni con stato e fonte', () => {
+  it('restituisce i patroni con provincia e fonte', () => {
     const napoli = patroniDi('63049')
     expect(napoli?.comune).toBe('Napoli')
-    expect(napoli?.patroni[0]?.data).toBe('09-19')
-    expect(napoli?.stato).toBe('verificato')
-    expect(napoli?.fonte).toMatch(/^https:\/\/www\.comune\.napoli\.it\//)
-    expect(patroniDi('058091')?.stato).toBe('verificato')
+    expect(napoli?.provincia).toBe('NA')
+    expect(napoli?.patroni[0]).toMatchObject({ nome: 'San Gennaro', tipo: 'fissa', mese: 9, giorno: 19 })
+    expect(napoli?.fonte.ente).toBe('Comune di Napoli')
+    expect(napoli?.fonte.url).toMatch(/^https:\/\/www\.comune\.napoli\.it\//)
   })
 
   it('il patrono del comune è festivo solo se si indica il comune', () => {

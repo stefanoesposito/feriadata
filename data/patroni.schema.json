@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/stefanoesposito/festivo/blob/main/data/patroni.schema.json",
+  "title": "Santi patroni dei comuni italiani",
+  "description": "Ogni voce è un comune con i suoi patroni e la fonte ufficiale che li conferma.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/voce" },
+  "$defs": {
+    "voce": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["istat", "comune", "provincia", "patroni", "fonte"],
+      "properties": {
+        "istat": {
+          "description": "Codice ISTAT del comune, 6 cifre.",
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "comune": { "type": "string", "minLength": 1 },
+        "provincia": {
+          "description": "Sigla della provincia (es. NA).",
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "patroni": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/patrono" }
+        },
+        "fonte": { "$ref": "#/$defs/fonte" }
+      }
+    },
+    "patrono": {
+      "type": "object",
+      "required": ["nome", "tipo"],
+      "properties": {
+        "nome": { "type": "string", "minLength": 1 },
+        "tipo": { "enum": ["fissa", "giorno-settimana", "pasqua"] }
+      },
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": ["mese", "giorno"],
+          "properties": {
+            "nome": true,
+            "tipo": { "const": "fissa" },
+            "mese": { "$ref": "#/$defs/mese" },
+            "giorno": { "type": "integer", "minimum": 1, "maximum": 31 }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["mese", "giornoSettimana", "ordinale"],
+          "properties": {
+            "nome": true,
+            "tipo": { "const": "giorno-settimana" },
+            "mese": { "$ref": "#/$defs/mese" },
+            "giornoSettimana": {
+              "enum": ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"]
+            },
+            "ordinale": { "enum": [1, 2, 3, 4, 5, -1] },
+            "scostamento": { "type": "integer", "minimum": -7, "maximum": 7 }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["giorni"],
+          "properties": {
+            "nome": true,
+            "tipo": { "const": "pasqua" },
+            "giorni": { "type": "integer", "minimum": -60, "maximum": 70 }
+          }
+        }
+      ]
+    },
+    "mese": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "fonte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ente", "url", "verificatoIl"],
+      "properties": {
+        "ente": {
+          "description": "Ente che pubblica la fonte (es. Comune di Napoli).",
+          "type": "string",
+          "minLength": 3
+        },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "verificatoIl": {
+          "description": "Data dell'ultima verifica, YYYY-MM-DD.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    }
+  }
+}
