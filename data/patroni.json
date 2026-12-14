@@ -558,6 +558,24 @@
     }
   },
   {
+    "istat": "031007",
+    "comune": "Gorizia",
+    "provincia": "GO",
+    "patroni": [
+      {
+        "nome": "Santi Ilario e Taziano",
+        "tipo": "fissa",
+        "mese": 3,
+        "giorno": 16
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Gorizia",
+      "url": "https://www.comune.gorizia.it/it/vivere-il-comune-265182/eventi-265184/celebrazioni-per-i-santi-patroni-ilario-e-taziano-176694",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
     "istat": "032006",
     "comune": "Trieste",
     "provincia": "TS",
