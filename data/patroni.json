@@ -2048,5 +2048,33 @@
       "url": "https://prefettura.interno.gov.it/it/prefetture/barletta-andria-trani/comunicazioni/chiusura-uffici-festivita-patronali",
       "verificatoIl": "2026-12-14"
     }
+  },
+  {
+    "istat": "110009",
+    "comune": "Trani",
+    "provincia": "BT",
+    "patroni": [
+      {
+        "nome": "San Nicola il Pellegrino",
+        "tipo": "annuale",
+        "date": [
+          {
+            "anno": 2026,
+            "mese": 8,
+            "giorno": 3,
+            "fonte": {
+              "ente": "Comune di Trani",
+              "url": "https://www.comune.trani.bt.it/it/news/2024261",
+              "verificatoIl": "2026-12-14"
+            }
+          }
+        ]
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Trani",
+      "url": "https://www.comune.trani.bt.it/it/news/2024261",
+      "verificatoIl": "2026-12-14"
+    }
   }
 ]
