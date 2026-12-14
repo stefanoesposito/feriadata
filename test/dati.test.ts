@@ -77,3 +77,15 @@ describe('date annuali nel dataset', () => {
           expect(() => risolviData(p as never, d.anno), `${v.comune} ${d.anno}`).not.toThrow()
   })
 })
+
+describe('lo schema accetta il tipo annuale', () => {
+  it('voce annuale valida', () => {
+    const valida = new Ajv2020({ allErrors: true }).compile(schema)
+    const voce = {
+      istat: '074001', comune: 'Brindisi', provincia: 'BR',
+      patroni: [{ nome: 'Santi Teodoro e Lorenzo', tipo: 'annuale', date: [{ anno: 2026, mese: 9, giorno: 7 }] }],
+      fonte: { ente: 'Comune di Brindisi', url: 'https://www.comune.brindisi.it/', verificatoIl: '2026-12-14' },
+    }
+    expect(valida([voce]), JSON.stringify(valida.errors)).toBe(true)
+  })
+})
