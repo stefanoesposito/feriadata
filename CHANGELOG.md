@@ -1,5 +1,12 @@
 # festivo
 
+## 0.5.4
+
+### Patch Changes
+
+- 43e6150: Il pacchetto `festivo` è stato rinominato in `feriadata`. L'API non cambia: basta aggiornare l'import. I messaggi di errore ora iniziano con `feriadata:`.
+- be7f2b5: Sardegna: codici ISTAT aggiornati dopo la riforma 2025 (Sassari, Nuoro, Oristano, Cagliari) e patrono di Tortolì verificato
+
 ## 0.5.3
 
 ### Patch Changes
