@@ -1,5 +1,12 @@
 # festivo
 
+## 0.5.5
+
+### Patch Changes
+
+- d4e8709: Patroni verificati per i capoluoghi delle nuove province sarde: Olbia, Lanusei, Sanluri, Villacidro, Carbonia, Iglesias
+- 71f55e1: Patrono di Tempio Pausania verificato (lunedì dopo l'ultima domenica di agosto)
+
 ## 0.5.4
 
 ### Patch Changes
