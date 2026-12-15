@@ -26,15 +26,15 @@ const ISO = /^(\d{4})-(\d{2})-(\d{2})$/
  */
 export function aGiorno(input: DataInput): Giorno {
   if (input instanceof Date) {
-    if (Number.isNaN(input.getTime())) throw new RangeError('festivo: data non valida')
+    if (Number.isNaN(input.getTime())) throw new RangeError('feriadata: data non valida')
     return { anno: input.getFullYear(), mese: input.getMonth() + 1, giorno: input.getDate() }
   }
   const m = ISO.exec(input)
-  if (!m) throw new RangeError(`festivo: formato data non valido "${input}", atteso YYYY-MM-DD`)
+  if (!m) throw new RangeError(`feriadata: formato data non valido "${input}", atteso YYYY-MM-DD`)
   const g = { anno: Number(m[1]), mese: Number(m[2]), giorno: Number(m[3]) }
   const verifica = new Date(Date.UTC(g.anno, g.mese - 1, g.giorno))
   if (verifica.getUTCMonth() !== g.mese - 1 || verifica.getUTCDate() !== g.giorno) {
-    throw new RangeError(`festivo: data inesistente "${input}"`)
+    throw new RangeError(`feriadata: data inesistente "${input}"`)
   }
   return g
 }

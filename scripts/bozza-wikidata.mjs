@@ -18,7 +18,7 @@ import { writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 
 const ENDPOINT = 'https://qlever.cs.uni-freiburg.de/api/wikidata'
-const USER_AGENT = 'festivo-bozza-patroni/0.1 (https://github.com/stefanoesposito/festivo)'
+const USER_AGENT = 'feriadata-bozza-patroni/0.1 (https://github.com/stefanoesposito/feriadata)'
 
 // Tutti i comuni italiani attivi (Q747074) con codice ISTAT (P635), il santo
 // patrono (P417) se presente e il giorno di festa del santo (P841).

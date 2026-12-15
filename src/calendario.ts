@@ -68,7 +68,7 @@ function completa(f: FestivitaBase, opzioni: Opzioni): Festivita {
 
 function controllaAnno(anno: number): void {
   if (anno < ANNO_MINIMO) {
-    throw new RangeError(`festivo: anni supportati dal ${ANNO_MINIMO} in poi (richiesto ${anno})`)
+    throw new RangeError(`feriadata: anni supportati dal ${ANNO_MINIMO} in poi (richiesto ${anno})`)
   }
 }
 
@@ -86,7 +86,7 @@ function festivitaPatrono(anno: number, opzioni: Opzioni): FestivitaBase[] {
   const voce = patroniDi(istat)
   if (opzioni.strict && !voce) {
     throw new Error(
-      `festivo: patrono del comune ${istat} non presente nel dataset. ` +
+      `feriadata: patrono del comune ${istat} non presente nel dataset. ` +
         'Usa `patronoOverride` oppure contribuisci al dataset.',
     )
   }
@@ -219,7 +219,7 @@ export function prossimoGiornoLavorativo(
     if (isLavorativo(iso(g), opzioni)) return iso(g)
     g = aggiungiGiorni(g, 1)
   }
-  throw new Error('festivo: nessun giorno lavorativo trovato entro un anno')
+  throw new Error('feriadata: nessun giorno lavorativo trovato entro un anno')
 }
 
 /**
@@ -227,7 +227,7 @@ export function prossimoGiornoLavorativo(
  * `aggiungiGiorniLavorativi('2027-12-23', 2)` → `'2027-12-27'`.
  */
 export function aggiungiGiorniLavorativi(data: DataInput, n: number, opzioni: Opzioni = {}): string {
-  if (!Number.isInteger(n)) throw new RangeError('festivo: n deve essere un intero')
+  if (!Number.isInteger(n)) throw new RangeError('feriadata: n deve essere un intero')
   let g = aGiorno(data)
   const passo = n >= 0 ? 1 : -1
   let restanti = Math.abs(n)
@@ -254,6 +254,6 @@ export function scadenza(
     if (!isFestivo(iso(g), resto) && !(slittaSabato && sabato)) return iso(g)
     g = aggiungiGiorni(g, 1)
   }
-  throw new Error('festivo: nessun giorno utile trovato entro un anno')
+  throw new Error('feriadata: nessun giorno utile trovato entro un anno')
 }
 
