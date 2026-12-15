@@ -6,7 +6,7 @@ import type { Giorno } from './data.js'
  */
 export function pasqua(anno: number): Giorno {
   if (!Number.isInteger(anno) || anno < 1583) {
-    throw new RangeError('festivo: la Pasqua è calcolabile solo per anni gregoriani (dal 1583)')
+    throw new RangeError('feriadata: la Pasqua è calcolabile solo per anni gregoriani (dal 1583)')
   }
   const a = anno % 19
   const b = Math.floor(anno / 100)

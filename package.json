@@ -1,5 +1,5 @@
 {
-  "name": "festivo",
+  "name": "feriadata",
   "version": "0.5.3",
   "description": "Calendario lavorativo italiano: festività nazionali, santi patroni per comune, giorni lavorativi e scadenze. Italian public holidays, patron saints and business days.",
   "keywords": [
@@ -17,13 +17,13 @@
   ],
   "license": "MIT",
   "author": "Stefano Esposito <stefanoesposito75@gmail.com>",
-  "homepage": "https://github.com/stefanoesposito/festivo#readme",
+  "homepage": "https://github.com/stefanoesposito/feriadata#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stefanoesposito/festivo.git"
+    "url": "git+https://github.com/stefanoesposito/feriadata.git"
   },
   "bugs": {
-    "url": "https://github.com/stefanoesposito/festivo/issues"
+    "url": "https://github.com/stefanoesposito/feriadata/issues"
   },
   "type": "module",
   "main": "./dist/index.cjs",

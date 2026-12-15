@@ -1,4 +1,4 @@
-# Contribuire a festivo
+# Contribuire a feriadata
 
 Grazie! Il contributo più prezioso è aggiungere o correggere il **santo patrono del tuo comune**.
 

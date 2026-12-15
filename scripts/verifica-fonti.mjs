@@ -33,7 +33,7 @@ export function controlla(testo, patrono) {
 }
 
 async function scarica(url) {
-  const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (festivo verifica-fonti)' }, signal: AbortSignal.timeout(20000) });
+  const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (feriadata verifica-fonti)' }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const tipo = r.headers.get('content-type') ?? '';
   if (tipo.includes('pdf')) throw new Error('PDF: controlla a mano');

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/stefanoesposito/festivo/blob/main/data/patroni.schema.json",
+  "$id": "https://github.com/stefanoesposito/feriadata/blob/main/data/patroni.schema.json",
   "title": "Santi patroni dei comuni italiani",
   "description": "Ogni voce è un comune con i suoi patroni e la fonte ufficiale che li conferma.",
   "type": "array",

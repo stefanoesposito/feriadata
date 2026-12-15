@@ -1,6 +1,8 @@
-# festivo
+# feriadata
 
-[![npm](https://img.shields.io/npm/v/festivo)](https://www.npmjs.com/package/festivo) [![CI](https://github.com/stefanoesposito/festivo/actions/workflows/ci.yml/badge.svg)](https://github.com/stefanoesposito/festivo/actions/workflows/ci.yml) [![licenza](https://img.shields.io/npm/l/festivo)](LICENSE)
+[![npm](https://img.shields.io/npm/v/feriadata)](https://www.npmjs.com/package/feriadata) [![CI](https://github.com/stefanoesposito/feriadata/actions/workflows/ci.yml/badge.svg)](https://github.com/stefanoesposito/feriadata/actions/workflows/ci.yml) [![licenza](https://img.shields.io/npm/l/feriadata)](LICENSE)
+
+> Prima si chiamava **`festivo`**: se lo usavi, basta `npm install feriadata` e cambiare l'import. L'API è identica.
 
 Calendario lavorativo italiano per JavaScript e TypeScript: festività nazionali sempre aggiornate, santi patroni per comune, giorni lavorativi e scadenze.
 
@@ -14,7 +16,7 @@ Calendario lavorativo italiano per JavaScript e TypeScript: festività nazionali
 ## Installazione
 
 ```sh
-npm install festivo
+npm install feriadata
 ```
 
 ## Uso
@@ -29,7 +31,7 @@ import {
   scadenza,
   festivita,
   motivi,
-} from 'festivo'
+} from 'feriadata'
 
 isFestivo('2027-10-04')                        // true, San Francesco
 isFestivo('2028-09-19', { comune: '063049' })  // true, San Gennaro a Napoli
@@ -69,7 +71,7 @@ Le date si passano come stringhe `YYYY-MM-DD` oppure come oggetti `Date` (letti 
 La festa del patrono vale solo nel territorio del comune, e non esiste un elenco ufficiale unico. Il dataset in [`data/patroni.json`](data/patroni.json) è costruito dalla community e contiene **solo dati verificati**: ogni comune indica la fonte (un atto o una pagina ufficiale del comune o di un ente pubblico della città), l'ente che la pubblica e la data della verifica.
 
 ```ts
-import { patroniDi } from 'festivo'
+import { patroniDi } from 'feriadata'
 
 patroniDi('063049')
 // {
@@ -85,7 +87,7 @@ Le feste a data mobile sono supportate (es. ad Asti il primo martedì di maggio)
 
 ## Limiti e responsabilità
 
-`festivo` è uno strumento di supporto, non una fonte normativa.
+`feriadata` è uno strumento di supporto, non una fonte normativa.
 
 - Gli anni supportati partono dal 2000.
 - Il dataset dei patroni è incompleto e le fonti possono cambiare: per buste paga, scadenze legali e fiscali verifica sempre con le fonti ufficiali o con il tuo consulente. Usa `strict: true` per accorgerti dei comuni mancanti e `patronoOverride` per impostare la data corretta per il tuo caso.

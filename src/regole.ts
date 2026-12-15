@@ -71,7 +71,7 @@ function senzaAccenti(s: string): string {
 }
 
 function controllaMese(mese: number): void {
-  if (!Number.isInteger(mese) || mese < 1 || mese > 12) throw new RangeError(`festivo: mese non valido (${mese})`)
+  if (!Number.isInteger(mese) || mese < 1 || mese > 12) throw new RangeError(`feriadata: mese non valido (${mese})`)
 }
 
 /** Se la regola è annuale, la data documentata per quell'anno (con la sua fonte). */
@@ -95,16 +95,16 @@ export function risolviData(data: DataFesta, anno: number): Giorno | undefined {
     }
 
     case 'pasqua':
-      if (!Number.isInteger(data.giorni)) throw new RangeError('festivo: "giorni" deve essere un intero')
+      if (!Number.isInteger(data.giorni)) throw new RangeError('feriadata: "giorni" deve essere un intero')
       return aggiungiGiorni(pasqua(anno), data.giorni)
 
     case 'giorno-settimana': {
       const { mese, giornoSettimana: nome, ordinale, scostamento = 0 } = data
       controllaMese(mese)
       const dow = GIORNI[senzaAccenti(nome)]
-      if (dow === undefined) throw new RangeError(`festivo: giorno della settimana non valido ("${nome}")`)
-      if (![1, 2, 3, 4, 5, -1].includes(ordinale)) throw new RangeError(`festivo: ordinale non valido (${ordinale})`)
-      if (!Number.isInteger(scostamento)) throw new RangeError('festivo: "scostamento" deve essere un intero')
+      if (dow === undefined) throw new RangeError(`feriadata: giorno della settimana non valido ("${nome}")`)
+      if (![1, 2, 3, 4, 5, -1].includes(ordinale)) throw new RangeError(`feriadata: ordinale non valido (${ordinale})`)
+      if (!Number.isInteger(scostamento)) throw new RangeError('feriadata: "scostamento" deve essere un intero')
 
       let base: Giorno | undefined
       if (ordinale === -1) {
@@ -125,6 +125,6 @@ export function risolviData(data: DataFesta, anno: number): Giorno | undefined {
     }
 
     default:
-      throw new RangeError(`festivo: tipo di data non valido (${JSON.stringify(data)})`)
+      throw new RangeError(`feriadata: tipo di data non valido (${JSON.stringify(data)})`)
   }
 }

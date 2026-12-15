@@ -47,7 +47,7 @@ export function elencoPatroni(): readonly VocePatroni[] {
 export function normalizzaIstat(istat: string): string {
   const pulito = istat.trim()
   if (!/^\d{1,6}$/.test(pulito)) {
-    throw new RangeError(`festivo: codice ISTAT non valido "${istat}"`)
+    throw new RangeError(`feriadata: codice ISTAT non valido "${istat}"`)
   }
   return pulito.padStart(6, '0')
 }
