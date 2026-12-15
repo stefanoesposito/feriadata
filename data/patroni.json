@@ -2024,6 +2024,24 @@
     }
   },
   {
+    "istat": "113017",
+    "comune": "Olbia",
+    "provincia": "OT",
+    "patroni": [
+      {
+        "nome": "San Simplicio",
+        "tipo": "fissa",
+        "mese": 5,
+        "giorno": 15
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Olbia",
+      "url": "https://www.comune.olbia.ot.it/it/news/festa-patronale-di-san-simplicio",
+      "verificatoIl": "2026-12-15"
+    }
+  },
+  {
     "istat": "114027",
     "comune": "Nuoro",
     "provincia": "NU",
@@ -2060,6 +2078,24 @@
     }
   },
   {
+    "istat": "116010",
+    "comune": "Lanusei",
+    "provincia": "OG",
+    "patroni": [
+      {
+        "nome": "Santa Maria Maddalena",
+        "tipo": "fissa",
+        "mese": 7,
+        "giorno": 22
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Lanusei",
+      "url": "https://www.comune.lanusei.og.it/it/novita/page/chiusura-uffici-festa-patronale-22-luglio-2020",
+      "verificatoIl": "2026-12-15"
+    }
+  },
+  {
     "istat": "116017",
     "comune": "Tortolì",
     "provincia": "OG",
@@ -2074,6 +2110,42 @@
     "fonte": {
       "ente": "Comune di Tortolì",
       "url": "https://tortoli-api.municipiumapp.it/s3/7362/allegati/tortoli-14-05-2024-descrizione-sardo-italiano-cartello-toponomastico-chiesa-sant-andrea.pdf",
+      "verificatoIl": "2026-12-15"
+    }
+  },
+  {
+    "istat": "117015",
+    "comune": "Sanluri",
+    "provincia": "VS",
+    "patroni": [
+      {
+        "nome": "Madonna delle Grazie",
+        "tipo": "fissa",
+        "mese": 5,
+        "giorno": 31
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Sanluri",
+      "url": "https://www.comune.sanluri.su.it/vivere-il-comune/eventi-identitari/eventi-religiosi/patrona-nostra-delle-grazie/",
+      "verificatoIl": "2026-12-15"
+    }
+  },
+  {
+    "istat": "117025",
+    "comune": "Villacidro",
+    "provincia": "VS",
+    "patroni": [
+      {
+        "nome": "Santa Barbara",
+        "tipo": "fissa",
+        "mese": 12,
+        "giorno": 4
+      }
+    ],
+    "fonte": {
+      "ente": "IIS Buonarroti-Volta (sede di Villacidro)",
+      "url": "https://iisbuonarrotivolta.it/wp-content/uploads/2024/12/69-Festivita-di-inizio-dicembre-2024.pdf",
       "verificatoIl": "2026-12-15"
     }
   },
@@ -2093,6 +2165,44 @@
       "ente": "Comune di Cagliari",
       "url": "https://www.comune.cagliari.it/portale/resources/cms/documents/48_2025_signed.pdf",
       "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "119003",
+    "comune": "Carbonia",
+    "provincia": "SU",
+    "patroni": [
+      {
+        "nome": "San Ponziano",
+        "tipo": "giorno-settimana",
+        "mese": 5,
+        "giornoSettimana": "domenica",
+        "ordinale": 2,
+        "scostamento": 4
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Carbonia",
+      "url": "https://www.comune.carbonia.su.it/ordinanza-chiusura-44-del-30-04-2025",
+      "verificatoIl": "2026-12-15"
+    }
+  },
+  {
+    "istat": "119009",
+    "comune": "Iglesias",
+    "provincia": "SU",
+    "patroni": [
+      {
+        "nome": "Santa Chiara d'Assisi",
+        "tipo": "fissa",
+        "mese": 8,
+        "giorno": 11
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Iglesias",
+      "url": "https://www.comune.iglesias.ca.it/it/community/notizie/notizia/Iglesias-festeggia-la-sua-Patrona-Santa-Chiara-dAsissi/",
+      "verificatoIl": "2026-12-15"
     }
   }
 ]
