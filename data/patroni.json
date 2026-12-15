@@ -2042,6 +2042,26 @@
     }
   },
   {
+    "istat": "113025",
+    "comune": "Tempio Pausania",
+    "provincia": "OT",
+    "patroni": [
+      {
+        "nome": "San Paolo Eremita e Beata Vergine del Buoncammino",
+        "tipo": "giorno-settimana",
+        "mese": 8,
+        "giornoSettimana": "domenica",
+        "ordinale": -1,
+        "scostamento": 1
+      }
+    ],
+    "fonte": {
+      "ente": "Agenzia delle Entrate – Ufficio territoriale di Tempio Pausania",
+      "url": "https://www.agenziaentrate.gov.it/portale/web/guest/uffici14/-/uffici/uffici_INSTANCE_hcE27QOcjDmO/dettagliouffT/TWP/cr/921/iur/TWP",
+      "verificatoIl": "2026-12-15"
+    }
+  },
+  {
     "istat": "114027",
     "comune": "Nuoro",
     "provincia": "NU",
