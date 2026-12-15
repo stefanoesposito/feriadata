@@ -1706,60 +1706,6 @@
     }
   },
   {
-    "istat": "090064",
-    "comune": "Sassari",
-    "provincia": "SS",
-    "patroni": [
-      {
-        "nome": "San Nicola",
-        "tipo": "fissa",
-        "mese": 12,
-        "giorno": 6
-      }
-    ],
-    "fonte": {
-      "ente": "Comune di Sassari",
-      "url": "https://www.comune.sassari.it/it/novita/notizia/Le-cerimonie-per-San-Nicola-e-lInfiorata/",
-      "verificatoIl": "2026-12-14"
-    }
-  },
-  {
-    "istat": "091051",
-    "comune": "Nuoro",
-    "provincia": "NU",
-    "patroni": [
-      {
-        "nome": "Santa Maria della Neve",
-        "tipo": "fissa",
-        "mese": 8,
-        "giorno": 5
-      }
-    ],
-    "fonte": {
-      "ente": "Ispettorato Nazionale del Lavoro",
-      "url": "https://www.ispettorato.gov.it/dettaglio-sede/itl-nuoro/",
-      "verificatoIl": "2026-12-14"
-    }
-  },
-  {
-    "istat": "092009",
-    "comune": "Cagliari",
-    "provincia": "CA",
-    "patroni": [
-      {
-        "nome": "San Saturnino",
-        "tipo": "fissa",
-        "mese": 10,
-        "giorno": 30
-      }
-    ],
-    "fonte": {
-      "ente": "Comune di Cagliari",
-      "url": "https://www.comune.cagliari.it/portale/resources/cms/documents/48_2025_signed.pdf",
-      "verificatoIl": "2026-12-14"
-    }
-  },
-  {
     "istat": "093033",
     "comune": "Pordenone",
     "provincia": "PN",
@@ -1792,24 +1738,6 @@
     "fonte": {
       "ente": "Camera di commercio del Molise",
       "url": "https://www.molise.camcom.gov.it/print/pdf/node/2676",
-      "verificatoIl": "2026-12-14"
-    }
-  },
-  {
-    "istat": "095038",
-    "comune": "Oristano",
-    "provincia": "OR",
-    "patroni": [
-      {
-        "nome": "Sant'Archelao",
-        "tipo": "fissa",
-        "mese": 2,
-        "giorno": 13
-      }
-    ],
-    "fonte": {
-      "ente": "Comune di Oristano",
-      "url": "https://comune.oristano.it/it/novita/notizia/Chiusura-degli-uffici-comunali-per-S.-Archelao-e-per-la-Sartiglia-dei-Falegnami/",
       "verificatoIl": "2026-12-14"
     }
   },
@@ -2074,6 +2002,96 @@
     "fonte": {
       "ente": "Comune di Trani",
       "url": "https://www.comune.trani.bt.it/it/news/2024261",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "112050",
+    "comune": "Sassari",
+    "provincia": "SS",
+    "patroni": [
+      {
+        "nome": "San Nicola",
+        "tipo": "fissa",
+        "mese": 12,
+        "giorno": 6
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Sassari",
+      "url": "https://www.comune.sassari.it/it/novita/notizia/Le-cerimonie-per-San-Nicola-e-lInfiorata/",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "114027",
+    "comune": "Nuoro",
+    "provincia": "NU",
+    "patroni": [
+      {
+        "nome": "Santa Maria della Neve",
+        "tipo": "fissa",
+        "mese": 8,
+        "giorno": 5
+      }
+    ],
+    "fonte": {
+      "ente": "Ispettorato Nazionale del Lavoro",
+      "url": "https://www.ispettorato.gov.it/dettaglio-sede/itl-nuoro/",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "115045",
+    "comune": "Oristano",
+    "provincia": "OR",
+    "patroni": [
+      {
+        "nome": "Sant'Archelao",
+        "tipo": "fissa",
+        "mese": 2,
+        "giorno": 13
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Oristano",
+      "url": "https://comune.oristano.it/it/novita/notizia/Chiusura-degli-uffici-comunali-per-S.-Archelao-e-per-la-Sartiglia-dei-Falegnami/",
+      "verificatoIl": "2026-12-14"
+    }
+  },
+  {
+    "istat": "116017",
+    "comune": "Tortolì",
+    "provincia": "OG",
+    "patroni": [
+      {
+        "nome": "Sant'Andrea",
+        "tipo": "fissa",
+        "mese": 11,
+        "giorno": 30
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Tortolì",
+      "url": "https://tortoli-api.municipiumapp.it/s3/7362/allegati/tortoli-14-05-2024-descrizione-sardo-italiano-cartello-toponomastico-chiesa-sant-andrea.pdf",
+      "verificatoIl": "2026-12-15"
+    }
+  },
+  {
+    "istat": "118006",
+    "comune": "Cagliari",
+    "provincia": "CA",
+    "patroni": [
+      {
+        "nome": "San Saturnino",
+        "tipo": "fissa",
+        "mese": 10,
+        "giorno": 30
+      }
+    ],
+    "fonte": {
+      "ente": "Comune di Cagliari",
+      "url": "https://www.comune.cagliari.it/portale/resources/cms/documents/48_2025_signed.pdf",
       "verificatoIl": "2026-12-14"
     }
   }
